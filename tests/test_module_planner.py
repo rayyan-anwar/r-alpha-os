@@ -3,9 +3,11 @@ import importlib.util
 import json
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 PATH = ROOT / "scripts/ralpha-module"
 LOADER = importlib.machinery.SourceFileLoader("ralpha_module", str(PATH))
 MODULE = importlib.util.module_from_spec(importlib.util.spec_from_loader("ralpha_module", LOADER))
