@@ -8,7 +8,7 @@ SCRIPT = ROOT / "scripts/build-desktop-iso.sh"
 
 class DesktopBuildContractTests(unittest.TestCase):
     def test_all_staged_sources_exist(self):
-        source_paths = re.findall(r'\$ROOT/([^" ]+)', SCRIPT.read_text(encoding="utf-8"))
+        source_paths = re.findall(r'\\$ROOT/([^\" }]+)', SCRIPT.read_text(encoding=\"utf-8\"))
         self.assertTrue(source_paths)
         for relative in source_paths:
             with self.subTest(path=relative):
