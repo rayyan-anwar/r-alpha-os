@@ -4,9 +4,15 @@
 import argparse
 import json
 import sys
+import importlib.machinery
+import importlib.util
 from pathlib import Path
 
-from validate_module import validate
+VALIDATOR_PATH = Path(__file__).resolve().with_name("validate-module.py")
+LOADER = importlib.machinery.SourceFileLoader("ralpha_validator", str(VALIDATOR_PATH))
+VALIDATOR = importlib.util.module_from_spec(importlib.util.spec_from_loader("ralpha_validator", LOADER))
+LOADER.exec_module(VALIDATOR)
+validate = VALIDATOR.validate
 
 
 def load_catalog(root):
