@@ -31,8 +31,8 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Profile test import failure was fixed; Project validation passed at commit `d6f3e1355d0f5aa84fb3e2af1ec3c00436145a7a`.
 - `ralpha-doctor` provides read-only offline diagnostics for OS identity, kernel, architecture, desktop session, selected commands, root disk and memory. It sends no telemetry and makes no changes; tests cover its parser and JSON output.
 - `ralpha-module` validates a local catalog and resolves dependency-first install plans. It rejects invalid manifests, missing dependencies and cycles. It is read-only and never executes or installs module code.
-- Project validation passed at commit `fcfa2dcdf360ae3ee418a284717c8cd0af484ded`, including 21 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
-- A new hosted desktop ISO build was queued for commit `fcfa2dc`; ISO generation, checksum/boot-catalog verification and clean VM boot are not yet confirmed.
+- Project validation passed at commit `6ee0e02720f5292487fb75d6ffe5a6fad5e2573a`, including 23 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
+- A hosted desktop ISO build was started for commit `fcfa2dc` and remains in progress; ISO generation, checksum/boot-catalog verification and clean VM boot are not yet confirmed.
 
 ## Definition of 100%
 
