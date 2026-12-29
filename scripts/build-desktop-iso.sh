@@ -45,6 +45,12 @@ install -D -m 0644 "$ROOT/desktop/profiles/profiles.json" \
   "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/profiles/profiles.json"
 install -D -m 0755 "$ROOT/scripts/ralpha-profile" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-profile"
+install -D -m 0755 "$ROOT/scripts/ralpha-desktop-setup" \
+  "$WORKDIR/config/includes.chroot/usr/bin/ralpha-desktop-setup"
+install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/metadata.json" \
+  "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/metadata.json"
+install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/contents/layouts/org.kde.plasma.desktop-layout.js" \
+  "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"
 
 "$WORKDIR/auto/build"
 
