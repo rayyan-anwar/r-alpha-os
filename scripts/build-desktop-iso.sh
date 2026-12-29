@@ -49,6 +49,10 @@ install -D -m 0755 "$ROOT/scripts/ralpha-desktop-setup" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-desktop-setup"
 install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-doctor"
+install -D -m 0755 "$ROOT/scripts/ralpha-module" \
+  "$WORKDIR/config/includes.chroot/usr/bin/ralpha-module"
+install -D -m 0644 "$ROOT/scripts/validate-module.py" \
+  "$WORKDIR/config/includes.chroot/usr/bin/validate_module.py"
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/metadata.json" \
   "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/metadata.json"
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/contents/layouts/org.kde.plasma.desktop-layout.js" \
