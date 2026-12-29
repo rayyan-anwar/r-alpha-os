@@ -1,7 +1,7 @@
 # Project Status
 
 **Last reviewed:** 2026-12-29  
-**Overall estimate:** 17% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
+**Overall estimate:** 18% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
 
@@ -12,9 +12,9 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Workstream | Estimate | Evidence / remaining gate |
 |---|---:|---|
 | Open-source foundation and governance | 100% | Public repository, Apache-2.0 license, contribution and security docs |
-| Desktop image pipeline | 20% | Build script and Actions workflow exist; successful ISO build and VM boot are not yet verified |
+| Desktop image pipeline | 22% | Build script now stages release identity, diagnostics, profile tooling, Plasma layout and module planner; successful ISO build and VM boot are not yet verified |
 | Desktop experience | 7% | Initial Plasma panel layout and read-only offline system diagnostics; full shell, settings, window management and visual system remain |
-| Modularity and profiles | 25% | Manifest/schema/validator, tests and six APT profile presets; no signed dependency-aware module manager |
+| Modularity and profiles | 32% | Manifest/schema/validator, six APT profiles and a tested local dependency planner; no signed catalog, permission UI or transactional installer |
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
@@ -30,8 +30,9 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Upstream reuse and attribution policy is documented in `docs/UPSTREAM-FOUNDATION.md`.
 - Profile test import failure was fixed; Project validation passed at commit `d6f3e1355d0f5aa84fb3e2af1ec3c00436145a7a`.
 - `ralpha-doctor` provides read-only offline diagnostics for OS identity, kernel, architecture, desktop session, selected commands, root disk and memory. It sends no telemetry and makes no changes; tests cover its parser and JSON output.
-- Project validation passed at commit `bc9cbe87e0a77e87ded6a9d410bdb06539c23eea`, including 17 Python tests, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
-- The hosted desktop ISO build remains in progress; ISO verification and a clean VM boot are not yet confirmed.
+- `ralpha-module` validates a local catalog and resolves dependency-first install plans. It rejects invalid manifests, missing dependencies and cycles. It is read-only and never executes or installs module code.
+- Project validation passed at commit `fcfa2dcdf360ae3ee418a284717c8cd0af484ded`, including 21 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
+- A new hosted desktop ISO build was queued for commit `fcfa2dc`; ISO generation, checksum/boot-catalog verification and clean VM boot are not yet confirmed.
 
 ## Definition of 100%
 
