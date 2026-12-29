@@ -1,0 +1,26 @@
+{
+  "everyday": {
+    "description": "Common desktop applications and productivity tools.",
+    "packages": ["firefox", "vlc", "libreoffice", "okular", "flatpak"]
+  },
+  "developer": {
+    "description": "Build tools and common development runtimes.",
+    "packages": ["git", "build-essential", "python3", "python3-venv", "python3-pip", "cmake", "ninja-build", "pkg-config"]
+  },
+  "gaming": {
+    "description": "Linux gaming performance and monitoring tools.",
+    "packages": ["gamemode", "mangohud"]
+  },
+  "education": {
+    "description": "Learning, mathematics, maps and document tools.",
+    "packages": ["libreoffice", "okular", "kalgebra", "marble"]
+  },
+  "privacy": {
+    "description": "Password management, application sandboxing and VPN tools.",
+    "packages": ["keepassxc", "firejail", "wireguard-tools"]
+  },
+  "ai": {
+    "description": "Python environment for optional local AI experimentation. Models are not bundled.",
+    "packages": ["python3", "python3-venv", "python3-pip"]
+  }
+}
