@@ -13,6 +13,15 @@ LOADER.exec_module(PROFILE)
 
 
 class ProfileTests(unittest.TestCase):
+    def test_plasma_theme_metadata_and_layout_are_present(self):
+        theme_dir = ROOT / "desktop/look-and-feel/ralpha"
+        metadata = json.loads((theme_dir / "metadata.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["KPlugin"]["Id"], "org.ralpha.desktop")
+        self.assertEqual(metadata["KPlugin"]["License"], "Apache-2.0")
+        layout = (theme_dir / "contents/layouts/org.kde.plasma.desktop-layout.js").read_text(encoding="utf-8")
+        for widget in ("kickoff", "icontasks", "systemtray", "digitalclock", "showdesktop"):
+            self.assertIn(f"org.kde.plasma.{widget}", layout)
+
     def test_repository_profiles_are_valid(self):
         profiles = PROFILE.load_profiles(ROOT / "desktop/profiles")
         self.assertEqual(set(profiles), {"everyday", "developer", "gaming", "education", "privacy", "ai"})
