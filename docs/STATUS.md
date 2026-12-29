@@ -1,7 +1,7 @@
 # Project Status
 
 **Last reviewed:** 2026-12-29  
-**Overall estimate:** 15% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
+**Overall estimate:** 16% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
 
@@ -26,8 +26,10 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Module manifest validator and its tests.
 - Six profile definitions and the APT-backed profile command.
 - Initial KDE Plasma global-theme layout package and setup command.
-- GitHub Actions validation workflow passed after the profile and layout additions.
-- Desktop ISO build workflow has been triggered; a successful build and boot test are not yet confirmed.
+- R-Alpha distribution identity metadata is now staged into the image at `/usr/lib/os-release` while retaining Ubuntu compatibility metadata.
+- Upstream reuse and attribution policy is documented in `docs/UPSTREAM-FOUNDATION.md`.
+- Profile test import failure was fixed; Project validation passed at commit `d6f3e1355d0f5aa84fb3e2af1ec3c00436145a7a`.
+- Further validation and the desktop image build were triggered for the latest branding/build-script commits; their final results are still pending.
 
 ## Definition of 100%
 
