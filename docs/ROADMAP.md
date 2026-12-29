@@ -5,9 +5,9 @@ All dates are estimates and depend on contributors, hardware, and testing capaci
 ## Milestone 0: Project foundation
 - [x] Product direction and initial architecture
 - [x] Open-source governance scaffold
-- [ ] Create public GitHub repository
+- [x] Create public GitHub repository
 - [ ] Review license and governance with contributors
-- [ ] Add architecture decision records
+- [x] Add architecture decision records
 
 ## Milestone 1: Desktop bootable prototype
 - [ ] Select and pin upstream LTS base
