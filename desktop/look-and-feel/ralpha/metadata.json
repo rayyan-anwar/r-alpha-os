@@ -1,0 +1,16 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "R-Alpha OS Contributors"
+      }
+    ],
+    "Category": "Desktop Theme",
+    "Description": "R-Alpha OS desktop panel layout and defaults.",
+    "Id": "org.ralpha.desktop",
+    "License": "GPL-2.0-or-later",
+    "Name": "R-Alpha Desktop",
+    "Version": "0.1.0"
+  }
+}
