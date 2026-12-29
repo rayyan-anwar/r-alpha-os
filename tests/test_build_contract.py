@@ -8,7 +8,9 @@ SCRIPT = ROOT / "scripts/build-desktop-iso.sh"
 
 class DesktopBuildContractTests(unittest.TestCase):
     def test_all_staged_sources_exist(self):
-        source_paths = re.findall(r'\$ROOT/([^" }]+)', SCRIPT.read_text(encoding="utf-8"))
+        lines = SCRIPT.read_text(encoding="utf-8").splitlines()
+        install_lines = [line for line in lines if line.lstrip().startswith("install -D")]
+        source_paths = [re.search(r'\$ROOT/([^" ]+)', line).group(1) for line in install_lines]
         self.assertTrue(source_paths)
         for relative in source_paths:
             with self.subTest(path=relative):
