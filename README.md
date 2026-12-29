@@ -22,7 +22,7 @@ R-Alpha OS is an open-source, modular operating-system project. **The desktop is
 
 R-Alpha aims to combine useful workflows familiar from macOS, Windows and Linux: dock/taskbar, global search, window snapping, virtual desktops, polished settings, file management, app catalog, notification controls, privacy dashboard, accessibility tools and deep customization. The interface, branding and implementation will be original, not a copy of another operating system.
 
-See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification and [Project Status](docs/STATUS.md) for evidence-based completion estimates and release gates.
+The first original-feature prototype, [R-Alpha TimeFlow](docs/TIMEFLOW.md), provides validated named application-workspace snapshots with dry-run restore. It is not yet a full session or backup system. See [Original Features](docs/ORIGINAL-FEATURES.md) for implementation contracts.\n\nSee [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification and [Project Status](docs/STATUS.md) for evidence-based completion estimates and release gates.
 
 ## Foundation
 
