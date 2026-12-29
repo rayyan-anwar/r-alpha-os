@@ -22,7 +22,8 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 
 ## Milestone 2: Desktop identity and shell
 - [ ] R-Alpha branding, boot splash, login and lock screen
-- [ ] Launcher, dock/taskbar and system tray
+- [x] Initial Plasma launcher/taskbar and system tray layout package
+- [ ] Full custom R-Alpha launcher, dock and shell
 - [ ] Window snapping, overview and virtual desktops
 - [ ] Search and keyboard shortcut system
 - [ ] Settings/control centre and theme controls
@@ -35,17 +36,20 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [ ] Update strategy, signing and verification
 - [ ] App catalog and package integration
 - [ ] Module dependency resolution and safe uninstall
-- [ ] Hardware compatibility matrix and performance tests
+- [x] Draft hardware qualification matrix and test plan
+- [ ] Run hardware compatibility and performance tests
 
 ## Milestone 4: Security and maintenance
-- [ ] Threat model and permission model
+- [x] Initial desktop threat model and permission-boundary design documented
+- [ ] Implement and test the full permission model
 - [ ] Signed updates and trusted keys
 - [ ] SBOM and dependency scanning
 - [ ] Security response process and disclosure channel
 - [ ] Backup/restore and recovery tests
 
 ## Milestone 5: Optional AI and profiles
-- [ ] Everyday, Developer, Gaming, Education, Privacy and AI presets
+- [x] Initial Everyday, Developer, Gaming, Education, Privacy and AI package presets
+- [ ] Integrate profiles into a graphical settings/app-management experience
 - [ ] Optional assistant with scoped permissions
 - [ ] Local/cloud model routing
 - [ ] Confirmation for sensitive actions
