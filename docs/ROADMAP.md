@@ -9,7 +9,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [x] Architecture decision records
 - [x] Module manifest v0.1, schema, example and validator
 - [ ] Review license and governance with contributors
-- [ ] Confirm validator CI run
+- [x] Confirm validator and profile-tool CI run
 
 ## Milestone 1: Desktop bootable prototype
 - [x] Select Kubuntu 26.04 LTS / KDE Plasma / Wayland baseline
@@ -77,3 +77,12 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - The first ISO must be inspected and boot-tested before release.
 - No physical-device compatibility, Secure Boot signing, OTA update system, installer or mobile image is claimed.
 - The module manifest is metadata only; it does not install or execute modules.
+
+
+## Implemented desktop foundations (not release qualification)
+- [x] Add six optional APT package profiles (Everyday, Developer, Gaming, Education, Privacy and AI tooling)
+- [x] Add profile validation and installation CLI
+- [x] Add initial KDE Plasma panel layout package and user-run setup command
+- [x] Run project validation workflow successfully after profile-tool changes
+- [ ] Confirm desktop ISO build succeeds and publish its artifact
+- [ ] Apply and verify Plasma layout in the generated image
