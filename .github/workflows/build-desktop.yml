@@ -28,6 +28,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Kubuntu-based R-Alpha image
         run: sudo bash scripts/build-desktop-iso.sh
+      - name: Install ISO verification tools
+        run: sudo apt-get update && sudo apt-get install -y xorriso
+      - name: Verify ISO checksum and boot catalog
+        run: bash scripts/verify-desktop-iso.sh dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso
       - name: Publish build artifact
         uses: actions/upload-artifact@v4
         with:
