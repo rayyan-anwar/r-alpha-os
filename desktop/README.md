@@ -1,13 +1,48 @@
-# Desktop
+# R-Alpha OS Desktop
 
-The first desktop prototype targets Ubuntu 26.04 LTS using the Kubuntu live image build configuration, KDE Plasma and Wayland.
+**Primary product and first release target.**
 
-Run the image build on an Ubuntu 26.04 host with root access:
+## Prototype baseline
+
+- Kubuntu 26.04 LTS
+- KDE Plasma and Wayland
+- x86_64 / amd64
+- Upstream Linux kernel and package repositories
+
+The current image script is experimental. It uses Canonical's `livecd-rootfs` entrypoints and adds `/etc/ralpha-os-release`. It is not yet a verified installer or production image.
+
+## Build
+
+On a compatible Ubuntu 26.04 host with root access:
 
 ```bash
 sudo bash scripts/build-desktop-iso.sh
 ```
 
-The script uses Canonical's `livecd-rootfs` build entrypoints and adds `/etc/ralpha-os-release` to the live filesystem. Output and SHA-256 checksum are written to `dist/`.
+Output and SHA-256 checksum are written to `dist/`.
 
-This is an experimental pre-alpha image. It is not yet signed, reproducible from a pinned package snapshot, or qualified for installation on physical hardware. Boot-test it in a disposable VM first. Keep the upstream Kubuntu identity and package sources intact.
+GitHub Actions workflow: [Build desktop prototype](../.github/workflows/build-desktop.yml).
+
+## First boot acceptance checklist
+
+Do not mark the image as working until a clean VM boot verifies:
+
+- [ ] ISO checksum matches
+- [ ] UEFI boot reaches live desktop
+- [ ] Login/session starts without fatal errors
+- [ ] Display resolution and scaling work
+- [ ] Keyboard, pointer and touchpad work
+- [ ] Virtual disk is detected
+- [ ] Wired and Wi-Fi networking work where virtual hardware supports them
+- [ ] Audio output works
+- [ ] Suspend/resume is tested where supported
+- [ ] R-Alpha release metadata is present
+- [ ] Logs and known issues are recorded
+
+## Product experience
+
+The intended launcher, dock/taskbar, window management, search, settings, file manager, notification, privacy and accessibility capabilities are specified in [Desktop Experience](../docs/DESKTOP-EXPERIENCE.md). They are product targets, not features claimed to be implemented in the current image.
+
+## Safety
+
+This is an experimental pre-alpha image. It is not yet signed, reproducible from a pinned package snapshot, or qualified for physical installation. Boot it in a disposable VM first. Keep upstream package sources and license notices intact.
