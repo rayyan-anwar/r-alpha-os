@@ -37,9 +37,9 @@ def validate(data):
     for field in ("name", "description", "license"):
         if field in data and (not isinstance(data[field], str) or not data[field].strip()):
             errors.append(field + " must be a non-empty string")
-    if "platform" in data and data["platform"] not in PLATFORMS:
+    if "platform" in data and (not isinstance(data["platform"], str) or data["platform"] not in PLATFORMS):
         errors.append("platform must be desktop, mobile, or both")
-    if "type" in data and data["type"] not in TYPES:
+    if "type" in data and (not isinstance(data["type"], str) or data["type"] not in TYPES):
         errors.append("type is not supported")
     if "source" in data:
         parsed = urlparse(data["source"]) if isinstance(data["source"], str) else None
@@ -51,12 +51,14 @@ def validate(data):
             errors.append(field + " must be an array of strings")
         elif len(value) != len(set(value)):
             errors.append(field + " must not contain duplicates")
-    if isinstance(data.get("permissions"), list):
-        unknown = set(data["permissions"]) - PERMISSIONS
+    permissions = data.get("permissions")
+    if isinstance(permissions, list) and all(isinstance(item, str) for item in permissions):
+        unknown = set(permissions) - PERMISSIONS
         if unknown:
             errors.append("unknown permissions: " + ", ".join(sorted(unknown)))
-    if isinstance(data.get("dependencies"), list):
-        if any(not MODULE_ID.fullmatch(item) for item in data["dependencies"]):
+    dependencies = data.get("dependencies")
+    if isinstance(dependencies, list) and all(isinstance(item, str) for item in dependencies):
+        if any(not MODULE_ID.fullmatch(item) for item in dependencies):
             errors.append("dependencies must contain module IDs")
     return errors
 
