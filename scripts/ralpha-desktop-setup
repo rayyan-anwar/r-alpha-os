@@ -7,8 +7,8 @@ if [[ "$(id -u)" -eq 0 ]]; then
   echo "Run this command as your desktop user, not with sudo." >&2
   exit 2
 fi
-if ! command -v lookandfeeltool >/dev/null 2>&1; then
-  echo "KDE Plasma lookandfeeltool is not installed." >&2
+if ! command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+  echo "KDE Plasma plasma-apply-lookandfeel is not installed." >&2
   exit 2
 fi
 if [[ ! -f "/usr/share/plasma/look-and-feel/$LOOKANDFEEL_ID/metadata.json" ]]; then
@@ -16,5 +16,5 @@ if [[ ! -f "/usr/share/plasma/look-and-feel/$LOOKANDFEEL_ID/metadata.json" ]]; t
   exit 2
 fi
 
-lookandfeeltool --apply "$LOOKANDFEEL_ID"
+plasma-apply-lookandfeel --apply "$LOOKANDFEEL_ID"
 echo "R-Alpha desktop layout applied. Log out and back in if the panel does not refresh."
