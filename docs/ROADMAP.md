@@ -10,9 +10,9 @@ All dates are estimates and depend on contributors, hardware, and testing capaci
 - [x] Add architecture decision records
 
 ## Milestone 1: Desktop bootable prototype
-- [ ] Select and pin upstream LTS base
-- [ ] Reproducible image build scripts
-- [ ] Boot in a virtual machine
+- [x] Select Ubuntu 26.04.1 LTS / Kubuntu desktop baseline
+- [x] Add first livecd-rootfs image build script (package snapshot still unpinned)
+- [ ] Run the first image build and boot it in a virtual machine
 - [ ] Basic R-Alpha branding
 - [ ] Publish checksums and build instructions
 
@@ -62,3 +62,9 @@ All dates are estimates and depend on contributors, hardware, and testing capaci
 - [x] Add standard-library Python validator
 - [x] Add five validator tests
 - [ ] Confirm GitHub Actions workflow run
+
+
+## Current build caveats
+- The desktop image pipeline is committed but has not yet completed a hosted build.
+- The build uses Canonical's livecd-rootfs entrypoints; the first output must be inspected and boot-tested before release.
+- No physical-device compatibility, Secure Boot signing, OTA update system, or mobile image is claimed.
