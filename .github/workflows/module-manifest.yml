@@ -28,6 +28,8 @@ jobs:
           python scripts/ralpha-profile --show developer --profile-dir desktop/profiles
       - name: Check desktop setup script syntax
         run: bash -n scripts/ralpha-desktop-setup
+      - name: Check ISO verifier syntax
+        run: bash -n scripts/verify-desktop-iso.sh
       - name: Validate Plasma theme metadata
         run: python -m json.tool desktop/look-and-feel/ralpha/metadata.json >/dev/null
       - name: Check Plasma layout JavaScript syntax
