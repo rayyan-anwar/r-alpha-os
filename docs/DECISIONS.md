@@ -19,3 +19,7 @@ Use Apache-2.0 for original R-Alpha code, while preserving all upstream licenses
 ## ADR-005: AI is optional and permission-scoped
 **Status:** Accepted as product principle  
 AI cannot receive unrestricted root access and must request confirmation for sensitive operations.
+
+## ADR-006: Ubuntu 26.04 LTS desktop baseline
+**Status:** Proposed  
+Use Ubuntu 26.04 LTS as the initial desktop base, with KDE Plasma on Wayland as the R-Alpha desktop experience. Prefer the LTS series over interim releases for the first prototype. Pin exact package versions and image artifacts in the build pipeline before publishing an ISO.
