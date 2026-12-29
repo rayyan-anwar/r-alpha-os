@@ -1,0 +1,27 @@
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/build-desktop-iso.sh"
+
+
+class DesktopBuildContractTests(unittest.TestCase):
+    def test_all_staged_sources_exist(self):
+        source_paths = re.findall(r'\$ROOT/([^" ]+)', SCRIPT.read_text(encoding="utf-8"))
+        self.assertTrue(source_paths)
+        for relative in source_paths:
+            with self.subTest(path=relative):
+                self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_shell_continuations_have_odd_backslash_count(self):
+        for number, line in enumerate(SCRIPT.read_text(encoding="utf-8").splitlines(), 1):
+            stripped = line.rstrip()
+            if stripped.endswith("\\\\"):
+                count = len(stripped) - len(stripped.rstrip("\\\\"))
+                with self.subTest(line=number):
+                    self.assertEqual(count % 2, 1, "a continued shell line must end in an odd number of backslashes")
+
+
+if __name__ == "__main__":
+    unittest.main()
