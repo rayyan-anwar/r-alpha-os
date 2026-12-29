@@ -47,7 +47,7 @@ install -D -m 0755 "$ROOT/scripts/ralpha-profile" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-profile"
 install -D -m 0755 "$ROOT/scripts/ralpha-desktop-setup" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-desktop-setup"
-install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" \\
+install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" \
   "$WORKDIR/config/includes.chroot/usr/bin/ralpha-doctor"
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/metadata.json" \
   "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/metadata.json"
