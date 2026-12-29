@@ -22,6 +22,10 @@ jobs:
         run: bash -n scripts/build-desktop-iso.sh
       - name: Check profile tool syntax
         run: python -m py_compile scripts/ralpha-profile
+      - name: Smoke-test profile CLI
+        run: |
+          python scripts/ralpha-profile --list --profile-dir desktop/profiles
+          python scripts/ralpha-profile --show developer --profile-dir desktop/profiles
       - name: Check desktop setup script syntax
         run: bash -n scripts/ralpha-desktop-setup
       - name: Validate Plasma theme metadata
