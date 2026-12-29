@@ -7,7 +7,7 @@ R-Alpha OS is a proposed open-source, modular computing ecosystem for desktop an
 
 ## Project status
 
-**Foundation scaffold / pre-alpha.** This repository currently contains architecture and community-governance documents. It is not yet a bootable operating system and does not include a kernel, installer, desktop shell, or mobile system image.
+**Pre-alpha foundation.** The repository contains architecture and governance documents, a module-manifest specification, and a small Python validator with tests. It is not yet a bootable operating system and does not include a kernel, installer, desktop shell, or mobile system image.
 
 ## Principles
 
