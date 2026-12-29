@@ -38,10 +38,13 @@ export SUITE=resolute
 "$WORKDIR/auto/clean"
 "$WORKDIR/auto/config"
 
-# live-build local includes are applied to the installed live filesystem.
-mkdir -p "$WORKDIR/config/includes.chroot/etc"
-install -m 0644 "$ROOT/desktop/branding/ralpha-os-release" \
+# Add R-Alpha identity and a safe, repository-backed optional profile tool.
+install -D -m 0644 "$ROOT/desktop/branding/ralpha-os-release" \
   "$WORKDIR/config/includes.chroot/etc/ralpha-os-release"
+install -D -m 0644 "$ROOT/desktop/profiles/profiles.json" \
+  "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/profiles/profiles.json"
+install -D -m 0755 "$ROOT/scripts/ralpha-profile" \
+  "$WORKDIR/config/includes.chroot/usr/bin/ralpha-profile"
 
 "$WORKDIR/auto/build"
 
