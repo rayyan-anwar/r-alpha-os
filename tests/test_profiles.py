@@ -1,13 +1,15 @@
+import importlib.util
 import json
 import tempfile
 import unittest
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
-import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("ralpha_profile", ROOT / "scripts/ralpha-profile")
+LOADER = SourceFileLoader("ralpha_profile", str(ROOT / "scripts/ralpha-profile"))
+SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 PROFILE = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(PROFILE)
+LOADER.exec_module(PROFILE)
 
 
 class ProfileTests(unittest.TestCase):
