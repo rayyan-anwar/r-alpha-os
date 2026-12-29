@@ -1,0 +1,6 @@
+NAME="R-Alpha OS"
+VERSION="0.1.0-prealpha"
+BASE="Kubuntu 26.04.1 LTS"
+BASE_SUITE="resolute"
+ARCHITECTURE="amd64"
+STATUS="experimental"
