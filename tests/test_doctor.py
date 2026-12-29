@@ -16,13 +16,13 @@ class DoctorTests(unittest.TestCase):
     def test_detects_ralpha_identity_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             identity = Path(tmp) / "ralpha-os-release"
-            identity.write_text('NAME="R-Alpha OS"\\n', encoding="utf-8")
+            identity.write_text('NAME="R-Alpha OS"\n', encoding="utf-8")
             self.assertTrue(DOCTOR.check_os_identity(identity))
 
     def test_reads_available_memory_without_shelling_out(self):
         with tempfile.TemporaryDirectory() as tmp:
             meminfo = Path(tmp) / "meminfo"
-            meminfo.write_text("MemTotal: 4096 kB\\nMemAvailable: 2048 kB\\n", encoding="utf-8")
+            meminfo.write_text("MemTotal: 4096 kB\nMemAvailable: 2048 kB\n", encoding="utf-8")
             self.assertEqual(DOCTOR.check_memory(meminfo), {"total_bytes": 4194304, "available_bytes": 2097152})
 
     def test_missing_memory_file_is_non_fatal(self):
