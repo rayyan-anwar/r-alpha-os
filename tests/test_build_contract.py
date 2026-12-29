@@ -17,7 +17,7 @@ class DesktopBuildContractTests(unittest.TestCase):
     def test_shell_continuations_have_odd_backslash_count(self):
         for number, line in enumerate(SCRIPT.read_text(encoding="utf-8").splitlines(), 1):
             stripped = line.rstrip()
-            if stripped.endswith("\\\\"):
+            if stripped.endswith("\\"):
                 count = len(stripped) - len(stripped.rstrip("\\\\"))
                 with self.subTest(line=number):
                     self.assertEqual(count % 2, 1, "a continued shell line must end in an odd number of backslashes")
