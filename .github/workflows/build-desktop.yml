@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/build-desktop-iso.sh"
+      - "core/diagnostics/**"
       - "scripts/ralpha-profile"
       - "scripts/ralpha-desktop-setup"
       - "desktop/branding/**"
