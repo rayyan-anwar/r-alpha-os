@@ -13,7 +13,7 @@ The current image script is experimental. It uses Canonical's `livecd-rootfs` en
 
 ## Optional profiles
 
-The image includes `ralpha-profile` and six selectable package profiles:
+The image includes an initial KDE Plasma layout package, the `ralpha-desktop-setup` command, and `ralpha-profile` with six selectable package profiles:
 
 ```bash
 ralpha-profile --list
@@ -21,7 +21,7 @@ ralpha-profile --show developer
 sudo ralpha-profile --install developer
 ```
 
-Profiles use the configured Ubuntu/Kubuntu APT repositories. Review the package list before installation. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
+Apply the panel layout in a Plasma session with `ralpha-desktop-setup`. It provides a launcher, task manager, system tray, clock and show-desktop control using standard Plasma widgets. It is an initial layout, not a complete custom shell or full visual theme. Profiles use the configured Ubuntu/Kubuntu APT repositories. Review the package list before installation. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
 
 ## Build
 
