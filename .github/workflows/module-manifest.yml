@@ -1,4 +1,4 @@
-name: Module manifest checks
+name: Project validation
 
 on:
   push:
@@ -14,7 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate example manifest
+      - name: Validate example module manifest
         run: python scripts/validate-module.py sdk/examples/example-theme/module.json
-      - name: Run validator tests
+      - name: Run Python tests
         run: python -m unittest discover -s tests -v
+      - name: Check desktop build script syntax
+        run: bash -n scripts/build-desktop-iso.sh
+      - name: Check profile tool syntax
+        run: python -m py_compile scripts/ralpha-profile
