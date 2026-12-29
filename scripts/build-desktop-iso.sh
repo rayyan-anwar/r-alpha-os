@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+WORKDIR="${WORKDIR:-$ROOT/build/kubuntu-live}"
+DISTDIR="${DISTDIR:-$ROOT/dist}"
+
+if [[ "$(id -u)" -ne 0 ]]; then
+  echo "Run this script as root (for example: sudo scripts/build-desktop-iso.sh)." >&2
+  exit 1
+fi
+
+for command in apt-get cp install sha256sum find; do
+  command -v "$command" >/dev/null || {
+    echo "Missing required command: $command" >&2
+    exit 1
+  }
+done
+
+apt-get update
+apt-get install -y --no-install-recommends livecd-rootfs
+
+AUTO_DIR="/usr/share/livecd-rootfs/live-build/auto"
+if [[ ! -x "$AUTO_DIR/config" || ! -x "$AUTO_DIR/build" ]]; then
+  echo "livecd-rootfs did not provide the expected build entrypoints." >&2
+  exit 1
+fi
+
+mkdir -p "$WORKDIR" "$DISTDIR"
+cp -a "$AUTO_DIR" "$WORKDIR/"
+cd "$WORKDIR"
+
+export ARCH=amd64
+export PROJECT=kubuntu
+export SUBPROJECT=live
+export SUITE=resolute
+
+"$WORKDIR/auto/clean"
+"$WORKDIR/auto/config"
+
+# live-build local includes are applied to the installed live filesystem.
+mkdir -p "$WORKDIR/config/includes.chroot/etc"
+install -m 0644 "$ROOT/desktop/branding/ralpha-os-release" \
+  "$WORKDIR/config/includes.chroot/etc/ralpha-os-release"
+
+"$WORKDIR/auto/build"
+
+mapfile -t images < <(find "$WORKDIR" -maxdepth 1 -type f -name '*.iso' -print)
+if [[ "${#images[@]}" -ne 1 ]]; then
+  printf 'Expected one ISO output, found %s. Inspect %s for build output.\n' "${#images[@]}" "$WORKDIR" >&2
+  exit 1
+fi
+
+OUTPUT="$DISTDIR/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso"
+install -m 0644 "${images[0]}" "$OUTPUT"
+sha256sum "$OUTPUT" > "$OUTPUT.sha256"
+printf 'Built image: %s\n' "$OUTPUT"
+cat "$OUTPUT.sha256"
