@@ -1,7 +1,7 @@
 # Project Status
 
 **Last reviewed:** 2026-12-29  
-**Overall estimate:** 16% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
+**Overall estimate:** 17% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
 
@@ -13,7 +13,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 |---|---:|---|
 | Open-source foundation and governance | 100% | Public repository, Apache-2.0 license, contribution and security docs |
 | Desktop image pipeline | 20% | Build script and Actions workflow exist; successful ISO build and VM boot are not yet verified |
-| Desktop experience | 5% | Initial Plasma panel layout package; full shell, settings, window management and visual system remain |
+| Desktop experience | 7% | Initial Plasma panel layout and read-only offline system diagnostics; full shell, settings, window management and visual system remain |
 | Modularity and profiles | 25% | Manifest/schema/validator, tests and six APT profile presets; no signed dependency-aware module manager |
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
@@ -26,10 +26,12 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Module manifest validator and its tests.
 - Six profile definitions and the APT-backed profile command.
 - Initial KDE Plasma global-theme layout package and setup command.
-- R-Alpha distribution identity metadata is now staged into the image at `/usr/lib/os-release` while retaining Ubuntu compatibility metadata.
+- R-Alpha distribution identity metadata is staged into the image as `/etc/ralpha-os-release`, retaining the upstream `/etc/os-release` compatibility identity.
 - Upstream reuse and attribution policy is documented in `docs/UPSTREAM-FOUNDATION.md`.
 - Profile test import failure was fixed; Project validation passed at commit `d6f3e1355d0f5aa84fb3e2af1ec3c00436145a7a`.
-- Further validation and the desktop image build were triggered for the latest branding/build-script commits; their final results are still pending.
+- `ralpha-doctor` provides read-only offline diagnostics for OS identity, kernel, architecture, desktop session, selected commands, root disk and memory. It sends no telemetry and makes no changes; tests cover its parser and JSON output.
+- Project validation passed at commit `bc9cbe87e0a77e87ded6a9d410bdb06539c23eea`, including 17 Python tests, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
+- The hosted desktop ISO build remains in progress; ISO verification and a clean VM boot are not yet confirmed.
 
 ## Definition of 100%
 
