@@ -1,0 +1,12 @@
+{
+  "id": "org.ralpha.example-theme",
+  "version": "0.1.0",
+  "name": "Example Theme",
+  "description": "A minimal example theme manifest for validating the R-Alpha module format.",
+  "platform": "both",
+  "type": "theme",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rayyan-anwar/r-alpha-os",
+  "permissions": [],
+  "dependencies": []
+}
