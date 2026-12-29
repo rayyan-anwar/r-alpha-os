@@ -39,7 +39,7 @@ export SUITE=resolute
 "$WORKDIR/auto/config"
 
 # Add R-Alpha identity and a safe, repository-backed optional profile tool.
-install -D -m 0644 "$ROOT/desktop/branding/ralpha-os-release" \
+install -D -m 0644 "$ROOT/desktop/branding/os-release" \
   "$WORKDIR/config/includes.chroot/etc/ralpha-os-release"
 install -D -m 0644 "$ROOT/desktop/profiles/profiles.json" \
   "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/profiles/profiles.json"
