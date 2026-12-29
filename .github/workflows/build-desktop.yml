@@ -1,0 +1,30 @@
+name: Build R-Alpha OS desktop prototype
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build prerequisites
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git
+      - name: Build Kubuntu-based R-Alpha image
+        run: bash scripts/build-desktop-iso.sh
+      - name: Publish build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-alpha-os-desktop-0.1.0-prealpha-amd64
+          path: |
+            dist/*.iso
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 7
