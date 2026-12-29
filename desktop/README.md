@@ -62,3 +62,14 @@ See [Hardware Test Plan](../docs/HARDWARE-TEST-PLAN.md) and [Security Threat Mod
 ## Safety
 
 This is an experimental pre-alpha image. It is not yet signed, reproducible from a pinned package snapshot, or qualified for physical installation. Boot it in a disposable VM first. Keep upstream package sources and license notices intact.
+
+## Local module catalog planner
+
+The image includes `ralpha-module` and the manifest validator. Point it at a local catalog containing one folder per module:
+
+```bash
+ralpha-module --catalog /path/to/catalog list
+ralpha-module --catalog /path/to/catalog plan org.ralpha.example-theme
+```
+
+This validates manifests and displays dependency order only. It does not download, install, remove or execute modules. Signature verification, a trusted catalog, permissions UI, transactional install and rollback are still required before enabling installation.
