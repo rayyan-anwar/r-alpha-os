@@ -22,3 +22,7 @@ jobs:
         run: bash -n scripts/build-desktop-iso.sh
       - name: Check profile tool syntax
         run: python -m py_compile scripts/ralpha-profile
+      - name: Check desktop setup script syntax
+        run: bash -n scripts/ralpha-desktop-setup
+      - name: Validate Plasma theme metadata
+        run: python -m json.tool desktop/look-and-feel/ralpha/metadata.json >/dev/null
