@@ -8,17 +8,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
-    container:
-      image: ubuntu:26.04
+    runs-on: ubuntu-26.04
     steps:
-      - name: Install checkout prerequisites
-        run: |
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git
       - uses: actions/checkout@v4
       - name: Build Kubuntu-based R-Alpha image
-        run: bash scripts/build-desktop-iso.sh
+        run: sudo bash scripts/build-desktop-iso.sh
       - name: Publish build artifact
         uses: actions/upload-artifact@v4
         with:
