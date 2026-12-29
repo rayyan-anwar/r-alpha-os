@@ -7,7 +7,7 @@ R-Alpha OS is an open-source, modular operating-system project. **The desktop is
 
 ## Project status
 
-**Pre-alpha foundation, not a finished or bootable OS release.** The repository currently contains architecture and governance documents, a module-manifest specification, a Python validator and tests, plus an experimental desktop image-build pipeline. The image pipeline has not yet been verified by a successful hosted build and VM boot test.
+**Pre-alpha foundation, not a finished or bootable OS release.** The repository currently contains architecture and governance documents, a module-manifest specification and validator, six APT-backed profile presets, an initial KDE Plasma panel layout package, and an experimental desktop image-build pipeline. The image pipeline has not yet been verified by a successful hosted build and VM boot test.
 
 ## Product direction
 
@@ -22,7 +22,7 @@ R-Alpha OS is an open-source, modular operating-system project. **The desktop is
 
 R-Alpha aims to combine useful workflows familiar from macOS, Windows and Linux: dock/taskbar, global search, window snapping, virtual desktops, polished settings, file management, app catalog, notification controls, privacy dashboard, accessibility tools and deep customization. The interface, branding and implementation will be original, not a copy of another operating system.
 
-See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification.
+See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification and [Project Status](docs/STATUS.md) for evidence-based completion estimates and release gates.
 
 ## Foundation
 
