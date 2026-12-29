@@ -53,3 +53,12 @@ All dates are estimates and depend on contributors, hardware, and testing capaci
 - [ ] Optional sync and backup
 - [ ] SDK and app catalog
 - [ ] Stable release qualification
+
+
+## Milestone 0.1: Module format foundation
+- [x] Define module manifest v0.1
+- [x] Add machine-readable JSON Schema
+- [x] Add example theme manifest
+- [x] Add standard-library Python validator
+- [x] Add five validator tests
+- [ ] Confirm GitHub Actions workflow run
