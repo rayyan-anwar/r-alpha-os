@@ -18,6 +18,8 @@ jobs:
         run: python scripts/validate-module.py sdk/examples/example-theme/module.json
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
+      - name: Check TimeFlow syntax
+        run: python -m py_compile desktop/tools/ralpha-timeflow.py
       - name: Check desktop build script syntax
         run: bash -n scripts/build-desktop-iso.sh
       - name: Check profile tool syntax
