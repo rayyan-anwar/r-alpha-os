@@ -9,7 +9,19 @@
 - x86_64 / amd64
 - Upstream Linux kernel and package repositories
 
-The current image script is experimental. It uses Canonical's `livecd-rootfs` entrypoints and adds `/etc/ralpha-os-release`. It is not yet a verified installer or production image.
+The current image script is experimental. It uses Canonical's `livecd-rootfs` entrypoints and adds R-Alpha release metadata plus a small optional profile installer.
+
+## Optional profiles
+
+The image includes `ralpha-profile` and six selectable package profiles:
+
+```bash
+ralpha-profile --list
+ralpha-profile --show developer
+sudo ralpha-profile --install developer
+```
+
+Profiles use the configured Ubuntu/Kubuntu APT repositories. Review the package list before installation. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
 
 ## Build
 
@@ -20,8 +32,6 @@ sudo bash scripts/build-desktop-iso.sh
 ```
 
 Output and SHA-256 checksum are written to `dist/`.
-
-GitHub Actions workflow: [Build desktop prototype](../.github/workflows/build-desktop.yml).
 
 ## First boot acceptance checklist
 
@@ -36,7 +46,7 @@ Do not mark the image as working until a clean VM boot verifies:
 - [ ] Wired and Wi-Fi networking work where virtual hardware supports them
 - [ ] Audio output works
 - [ ] Suspend/resume is tested where supported
-- [ ] R-Alpha release metadata is present
+- [ ] R-Alpha release metadata and profile tool are present
 - [ ] Logs and known issues are recorded
 
 ## Product experience
