@@ -1,70 +1,79 @@
 # Roadmap
 
-All dates are estimates and depend on contributors, hardware, and testing capacity.
+Dates are estimates and depend on contributors, hardware and testing capacity. **Desktop is the primary release track. Mobile is intentionally deferred.** A checkbox is marked complete only when the work exists and has been verified.
 
-## Milestone 0: Project foundation
+## Milestone 0: Open-source foundation
 - [x] Product direction and initial architecture
 - [x] Open-source governance scaffold
-- [x] Create public GitHub repository
+- [x] Public GitHub repository
+- [x] Architecture decision records
+- [x] Module manifest v0.1, schema, example and validator
 - [ ] Review license and governance with contributors
-- [x] Add architecture decision records
+- [ ] Confirm validator CI run
 
 ## Milestone 1: Desktop bootable prototype
-- [x] Select Ubuntu 26.04.1 LTS / Kubuntu desktop baseline
-- [x] Add first livecd-rootfs image build script (package snapshot still unpinned)
-- [ ] Run the first image build and boot it in a virtual machine
-- [ ] Basic R-Alpha branding
-- [ ] Publish checksums and build instructions
+- [x] Select Kubuntu 26.04 LTS / KDE Plasma / Wayland baseline
+- [x] Add experimental live image build script and workflow
+- [ ] Verify workflow succeeds on GitHub Actions
+- [ ] Inspect generated ISO and checksum
+- [ ] Boot ISO in a clean VM (UEFI and legacy where supported)
+- [ ] Verify display, keyboard, pointer, storage, networking, audio and suspend
+- [ ] Publish build instructions and known limitations
 
-## Milestone 2: Desktop experience
-- [ ] Login and lock screen
-- [ ] Shell and launcher
-- [ ] Settings and control centre
-- [ ] File manager integration
-- [ ] App installation and removal
+## Milestone 2: Desktop identity and shell
+- [ ] R-Alpha branding, boot splash, login and lock screen
+- [ ] Launcher, dock/taskbar and system tray
+- [ ] Window snapping, overview and virtual desktops
+- [ ] Search and keyboard shortcut system
+- [ ] Settings/control centre and theme controls
+- [ ] File manager integration and notifications
+- [ ] Accessibility and localization baseline
 
-## Milestone 3: Modular system
-- [ ] Component manifest format
-- [ ] Dependency-aware module manager
-- [ ] Safe uninstall and rollback
-- [ ] Community extension review
+## Milestone 3: Reliable desktop platform
+- [ ] Installer and partitioning safety
+- [ ] Recovery environment and rollback
+- [ ] Update strategy, signing and verification
+- [ ] App catalog and package integration
+- [ ] Module dependency resolution and safe uninstall
+- [ ] Hardware compatibility matrix and performance tests
 
 ## Milestone 4: Security and maintenance
-- [ ] Signed updates
-- [ ] Recovery and rollback
-- [ ] Permission model
+- [ ] Threat model and permission model
+- [ ] Signed updates and trusted keys
 - [ ] SBOM and dependency scanning
-- [ ] Security response process
+- [ ] Security response process and disclosure channel
+- [ ] Backup/restore and recovery tests
 
-## Milestone 5: AI services
-- [ ] Optional assistant
+## Milestone 5: Optional AI and profiles
+- [ ] Everyday, Developer, Gaming, Education, Privacy and AI presets
+- [ ] Optional assistant with scoped permissions
 - [ ] Local/cloud model routing
-- [ ] Permission-scoped actions
-- [ ] Offline behaviour
+- [ ] Confirmation for sensitive actions
+- [ ] Offline behaviour and privacy controls
 
-## Milestone 6: Mobile research and prototype
+## Milestone 6: Stable desktop release
+- [ ] Supported hardware list
+- [ ] Accessibility and usability qualification
+- [ ] Installation, upgrade and rollback test matrix
+- [ ] Reproducible build and release checksums
+- [ ] Documentation, support and release signing
+
+## Milestone 7: Mobile research (after desktop stability)
 - [ ] Select supported device
 - [ ] Build AOSP image
 - [ ] Verify boot, calls, Wi-Fi, camera, sensors and OTA
 - [ ] Integrate R-Alpha interface
 
-## Milestone 7: Universal ecosystem
+## Milestone 8: Universal ecosystem
 - [ ] Device Connect
 - [ ] Optional sync and backup
 - [ ] SDK and app catalog
-- [ ] Stable release qualification
-
-
-## Milestone 0.1: Module format foundation
-- [x] Define module manifest v0.1
-- [x] Add machine-readable JSON Schema
-- [x] Add example theme manifest
-- [x] Add standard-library Python validator
-- [x] Add five validator tests
-- [ ] Confirm GitHub Actions workflow run
-
+- [ ] Cross-device handoff
+- [ ] Stable ecosystem qualification
 
 ## Current build caveats
-- The desktop image pipeline is committed but has not yet completed a hosted build.
-- The build uses Canonical's livecd-rootfs entrypoints; the first output must be inspected and boot-tested before release.
-- No physical-device compatibility, Secure Boot signing, OTA update system, or mobile image is claimed.
+
+- The desktop image pipeline is committed but has not yet completed a verified hosted build.
+- The first ISO must be inspected and boot-tested before release.
+- No physical-device compatibility, Secure Boot signing, OTA update system, installer or mobile image is claimed.
+- The module manifest is metadata only; it does not install or execute modules.
