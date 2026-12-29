@@ -6,11 +6,19 @@ on:
     branches: [main]
     paths:
       - "scripts/build-desktop-iso.sh"
+      - "scripts/ralpha-profile"
+      - "scripts/ralpha-desktop-setup"
       - "desktop/branding/**"
+      - "desktop/profiles/**"
+      - "desktop/look-and-feel/**"
       - ".github/workflows/build-desktop.yml"
 
 permissions:
   contents: read
+
+concurrency:
+  group: ralpha-desktop-image-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
