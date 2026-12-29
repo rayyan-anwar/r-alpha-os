@@ -3,45 +3,49 @@
 **Your System. Your Rules.**  
 Open source. Infinite possibilities.
 
-R-Alpha OS is a proposed open-source, modular computing ecosystem for desktop and mobile devices. The initial implementation uses an upstream Linux distribution for desktop and AOSP for mobile. A custom kernel is a long-term research track, not a prerequisite for the first release.
+R-Alpha OS is an open-source, modular operating-system project. **The desktop is the primary product and first-release priority.** The initial desktop is Linux-based; mobile is a separate future AOSP edition and does not block desktop development.
 
 ## Project status
 
-**Pre-alpha foundation.** The repository contains architecture and governance documents, a module-manifest specification, and a small Python validator with tests. It is not yet a bootable operating system and does not include a kernel, installer, desktop shell, or mobile system image.
+**Pre-alpha foundation, not a finished or bootable OS release.** The repository currently contains architecture and governance documents, a module-manifest specification, a Python validator and tests, plus an experimental desktop image-build pipeline. The image pipeline has not yet been verified by a successful hosted build and VM boot test.
 
-## Principles
+## Product direction
 
-- Open source and fork-friendly
-- User choice and modularity
-- Privacy and security by default
-- Offline-capable core experience
-- Accessible and hardware-conscious
-- Community contributions with transparent review
-- No forced AI or mandatory cloud account
+- **Desktop first:** a polished, fast, privacy-first KDE/Linux desktop.
+- **Mobile later:** separate AOSP-based device project after desktop stability.
+- **Hybrid long term:** adaptive experience for tablets and convertible PCs.
+- **Open source:** users can customize, replace, remove and contribute optional components.
+- **Protected foundations:** boot, kernel, essential drivers, storage, security, verified updates and recovery are protected from casual removal.
+- **No forced cloud or AI:** core computing works offline; AI and cloud services are optional.
 
-## Planned editions
+## Experience goals
 
-- Desktop: Linux-based
-- Mobile: AOSP-based
-- Hybrid: adaptive desktop/tablet experience
-- Optional profiles: Developer, Gaming, Education, Privacy and AI
+R-Alpha aims to combine useful workflows familiar from macOS, Windows and Linux: dock/taskbar, global search, window snapping, virtual desktops, polished settings, file management, app catalog, notification controls, privacy dashboard, accessibility tools and deep customization. The interface, branding and implementation will be original, not a copy of another operating system.
+
+See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification.
+
+## Foundation
+
+- Desktop target: Kubuntu 26.04 LTS / KDE Plasma / Wayland, x86_64.
+- Mobile research target: AOSP on explicitly supported devices, later.
+- Module manifest v0.1 is metadata only, not an installer.
+- Original project code is intended to use Apache-2.0; third-party components retain their upstream licenses.
+
+## First milestone
+
+Build the desktop image, boot it in a virtual machine, validate basic hardware and networking, then publish checksums and build instructions. Do not call it a release until those checks pass.
 
 ## Repository map
 
-- `docs/` architecture, roadmap and decisions
-- `desktop/` future desktop integration and shell
+- `docs/` architecture, product experience, roadmap and decisions
+- `desktop/` desktop image and future shell integration
 - `mobile/` future AOSP integration
 - `core/` shared services and contracts
 - `ai/` optional AI services
 - `applications/` first-party apps
 - `sdk/` developer interfaces
-- `community/` contribution and governance documents
 - `scripts/` development helpers
 
-## First milestone
+## Build status
 
-Create a reproducible desktop image based on an upstream Linux LTS distribution, boot it in a VM, document supported hardware, and publish checksums and build instructions.
-
-## Licensing
-
-Original code in this project is intended to use Apache-2.0 unless a subdirectory states otherwise. Third-party components retain their upstream licenses. See `LICENSE` and `docs/LICENSING.md`.
+See [Roadmap](docs/ROADMAP.md) and [Desktop README](desktop/README.md). The experimental image build requires a compatible Ubuntu 26.04 environment and must be VM-tested before use on physical hardware.
