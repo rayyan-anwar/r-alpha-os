@@ -23,3 +23,14 @@ This document defines metadata for independently managed R-Alpha components. It 
 7. Package signatures, provenance, dependency resolution and rollback are required before a production module manager can install modules.
 
 See `sdk/module-manifest.schema.json` for the machine-readable format.
+
+## Local dependency planner (pre-alpha)
+
+The `ralpha-module` command can inspect a local directory containing one folder per module, with each folder holding a `module.json` file:
+
+```bash
+ralpha-module --catalog ./my-module-catalog list
+ralpha-module --catalog ./my-module-catalog plan org.ralpha.example-theme
+```
+
+The planner validates manifests and calculates a dependency-first order. It rejects invalid manifests, missing dependencies and dependency cycles. It is deliberately read-only: it does not download packages, execute module code, install files or grant permissions. The command is a foundation for a future signed module manager, not a production installer.
