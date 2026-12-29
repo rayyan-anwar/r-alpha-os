@@ -53,6 +53,10 @@ Do not mark the image as working until a clean VM boot verifies:
 
 The intended launcher, dock/taskbar, window management, search, settings, file manager, notification, privacy and accessibility capabilities are specified in [Desktop Experience](../docs/DESKTOP-EXPERIENCE.md). They are product targets, not features claimed to be implemented in the current image.
 
+## Release qualification
+
+See [Hardware Test Plan](../docs/HARDWARE-TEST-PLAN.md) and [Security Threat Model](../docs/SECURITY-THREAT-MODEL.md). These define tests and controls, not proof of implementation.
+
 ## Safety
 
 This is an experimental pre-alpha image. It is not yet signed, reproducible from a pinned package snapshot, or qualified for physical installation. Boot it in a disposable VM first. Keep upstream package sources and license notices intact.
