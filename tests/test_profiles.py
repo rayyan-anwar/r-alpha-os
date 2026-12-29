@@ -1,3 +1,4 @@
+import importlib.machinery
 import importlib.util
 import json
 import tempfile
@@ -6,8 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("ralpha_profile", ROOT / "scripts/ralpha-profile")
-PROFILE = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(PROFILE)
+LOADER = importlib.machinery.SourceFileLoader("ralpha_profile", str(ROOT / "scripts/ralpha-profile"))
+PROFILE = importlib.util.module_from_spec(importlib.util.spec_from_loader("ralpha_profile", LOADER))
+LOADER.exec_module(PROFILE)
 
 
 class ProfileTests(unittest.TestCase):
