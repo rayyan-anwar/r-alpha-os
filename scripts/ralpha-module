@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Inspect and resolve local R-Alpha module manifests without executing code."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from validate_module import validate
+
+
+def load_catalog(root):
+    catalog = {}
+    errors = []
+    for path in sorted(root.glob("*/module.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path}: cannot read manifest: {exc}")
+            continue
+        problems = validate(data)
+        if problems:
+            errors.extend(f"{path}: {problem}" for problem in problems)
+            continue
+        module_id = data["id"]
+        if module_id in catalog:
+            errors.append(f"duplicate module ID: {module_id}")
+            continue
+        catalog[module_id] = data
+    return catalog, errors
+
+
+def resolve_order(catalog, target):
+    if target not in catalog:
+        raise ValueError(f"module not found: {target}")
+    ordered = []
+    visiting = set()
+    visited = set()
+
+    def visit(module_id):
+        if module_id in visiting:
+            raise ValueError(f"dependency cycle detected at: {module_id}")
+        if module_id in visited:
+            return
+        module = catalog.get(module_id)
+        if module is None:
+            raise ValueError(f"missing dependency: {module_id}")
+        visiting.add(module_id)
+        for dependency in sorted(module["dependencies"]):
+            visit(dependency)
+        visiting.remove(module_id)
+        visited.add(module_id)
+        ordered.append(module_id)
+
+    visit(target)
+    return ordered
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog", type=Path, required=True, help="directory containing one folder per module")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list", help="list valid local modules")
+    plan = sub.add_parser("plan", help="resolve a dependency installation order without installing")
+    plan.add_argument("module_id")
+    args = parser.parse_args()
+
+    catalog, errors = load_catalog(args.catalog)
+    if errors:
+        print("\\n".join(errors), file=sys.stderr)
+        return 2
+    if args.command == "list":
+        for module_id, module in sorted(catalog.items()):
+            print(f"{module_id}  {module['version']}  {module['name']}")
+        return 0
+    try:
+        order = resolve_order(catalog, args.module_id)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print("Dependency order (review only; nothing will be installed):")
+    for index, module_id in enumerate(order, 1):
+        print(f"{index}. {module_id} ({catalog[module_id]['version']})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
