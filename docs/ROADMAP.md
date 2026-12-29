@@ -84,6 +84,9 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 
 
 ## Implemented desktop foundations (not release qualification)
+- [x] Add TimeFlow CLI prototype for named application-workspace snapshots, validation and dry-run restore
+- [x] Add TimeFlow safety tests and usage documentation
+- [ ] Integrate TimeFlow with KDE window/session APIs and add a graphical history interface
 - [x] Add six optional APT package profiles (Everyday, Developer, Gaming, Education, Privacy and AI tooling)
 - [x] Add profile validation and installation CLI
 - [x] Add initial KDE Plasma panel layout package and user-run setup command
