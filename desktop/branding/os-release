@@ -1,0 +1,12 @@
+NAME="R-Alpha OS"
+PRETTY_NAME="R-Alpha OS 0.1.0 Pre-alpha"
+ID=ralpha
+ID_LIKE="ubuntu debian"
+VERSION="0.1.0-prealpha"
+VERSION_ID="0.1.0"
+VERSION_CODENAME=resolute
+UBUNTU_CODENAME=resolute
+VARIANT="KDE Plasma Desktop"
+VARIANT_ID=desktop
+HOME_URL="https://github.com/rayyan-anwar/r-alpha-os"
+BUG_REPORT_URL="https://github.com/rayyan-anwar/r-alpha-os/issues"
