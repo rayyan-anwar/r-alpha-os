@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Install optional R-Alpha desktop profiles from trusted APT repositories."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PROFILE_DIR = Path("/usr/share/ralpha-os/profiles")
+PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
+
+
+def load_profiles(directory):
+    data = json.loads((directory / "profiles.json").read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not data:
+        raise ValueError("profile file must contain a non-empty object")
+    for name, profile in data.items():
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", name):
+            raise ValueError(f"invalid profile name: {name}")
+        if not isinstance(profile, dict) or not isinstance(profile.get("packages"), list):
+            raise ValueError(f"invalid profile definition: {name}")
+        if any(not isinstance(p, str) or not PACKAGE.fullmatch(p) for p in profile["packages"]):
+            raise ValueError(f"invalid package name in profile: {name}")
+        if len(profile["packages"]) != len(set(profile["packages"])):
+            raise ValueError(f"duplicate package in profile: {name}")
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile-dir", type=Path, default=PROFILE_DIR, help=argparse.SUPPRESS)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--list", action="store_true", help="list available profiles")
+    group.add_argument("--show", metavar="PROFILE", help="show packages in a profile")
+    group.add_argument("--install", metavar="PROFILE", help="install a profile from configured APT repositories")
+    args = parser.parse_args()
+
+    try:
+        profiles = load_profiles(args.profile_dir)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"Cannot load profiles: {exc}", file=sys.stderr)
+        return 2
+
+    if args.list:
+        for name, profile in profiles.items():
+            print(f"{name}: {profile.get('description', '')}")
+        return 0
+
+    name = args.show or args.install
+    if name not in profiles:
+        print(f"Unknown profile: {name}", file=sys.stderr)
+        return 2
+    packages = profiles[name]["packages"]
+    if args.show:
+        print("\n".join(packages))
+        return 0
+    if os.geteuid() != 0:
+        print("Run profile installation with sudo.", file=sys.stderr)
+        return 2
+    if not packages:
+        print(f"Profile '{name}' has no packages to install.")
+        return 0
+    print(f"Installing profile '{name}': {' '.join(packages)}")
+    subprocess.run(["apt-get", "update"], check=True)
+    subprocess.run(["apt-get", "install", "-y", "--no-install-recommends", *packages], check=True)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit(exc.returncode)
