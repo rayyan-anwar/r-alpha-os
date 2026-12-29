@@ -49,6 +49,8 @@ Do not mark the image as working until a clean VM boot verifies:
 - [ ] R-Alpha release metadata and profile tool are present
 - [ ] Logs and known issues are recorded
 
+The image also includes `ralpha-doctor`, a read-only, offline diagnostic command. It reports basic OS identity, kernel, desktop-session, command, memory and root-disk information. See [R-Alpha Doctor](../docs/RALPHA-DOCTOR.md). It does not send telemetry or change system state.
+
 ## Product experience
 
 The intended launcher, dock/taskbar, window management, search, settings, file manager, notification, privacy and accessibility capabilities are specified in [Desktop Experience](../docs/DESKTOP-EXPERIENCE.md). They are product targets, not features claimed to be implemented in the current image.
