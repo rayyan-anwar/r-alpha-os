@@ -16,6 +16,17 @@ class DesktopBuildContractTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
 
+    def test_sbom_is_generated_from_built_image_inventory(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('STATUS_DB="$WORKDIR/chroot/var/lib/dpkg/status"', source)
+        self.assertIn('python3 "$ROOT/scripts/generate-sbom.py" "$STATUS_DB" "$SBOM"', source)
+        self.assertIn('sha256sum "$SBOM" > "$SBOM.sha256"', source)
+
+    def test_build_fails_when_package_inventory_is_missing(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('if [[ ! -s "$STATUS_DB" ]]', source)
+        self.assertIn('refusing to publish an image without an SBOM', source)
+
     def test_shell_continuations_have_odd_backslash_count(self):
         for number, line in enumerate(SCRIPT.read_text(encoding="utf-8").splitlines(), 1):
             stripped = line.rstrip()
