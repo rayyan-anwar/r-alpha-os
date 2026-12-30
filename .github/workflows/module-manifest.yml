@@ -24,6 +24,10 @@ jobs:
         run: python -m py_compile core/diagnostics/ralpha-doctor.py tests/test_doctor.py
       - name: Smoke-test offline diagnostics JSON
         run: python core/diagnostics/ralpha-doctor.py --json | python -m json.tool >/dev/null
+      - name: Check security checker syntax
+        run: python -m py_compile core/security/ralpha-security-check.py tests/test_security_check.py
+      - name: Smoke-test read-only security checker JSON
+        run: python core/security/ralpha-security-check.py --json | python -m json.tool >/dev/null
       - name: Check TimeFlow syntax
         run: python -m py_compile desktop/tools/ralpha-timeflow.py
       - name: Check desktop build script syntax
