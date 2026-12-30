@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timezone
 from email.parser import Parser
 from pathlib import Path
-from uuid import uuid4
+from uuid import uuid4\nfrom urllib.parse import quote
 
 
 def components_from_status(text):
@@ -27,7 +27,7 @@ def components_from_status(text):
             "type": "library",
             "name": name,
             "version": version,
-            "purl": f"pkg:deb/ubuntu/{name}@{version}?arch={architecture}",
+            "purl": f"pkg:deb/ubuntu/{quote(name, safe=\"-._~\")}@{quote(version, safe=\"-._~\")}?arch={quote(architecture, safe=\"-._~\")}",
             "properties": [{"name": "ralpha:architecture", "value": architecture}],
         })
     if not components:
