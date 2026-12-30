@@ -43,7 +43,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [x] Initial desktop threat model and permission-boundary design documented
 - [ ] Implement and test the full permission model
 - [ ] Signed updates and trusted keys
-- [x] Generate and publish CycloneDX SBOM from the built image's installed package inventory
+- [ ] Generate and publish CycloneDX SBOM from the built image's installed package inventory (implementation committed; build verification pending)
 - [ ] Vulnerability/dependency scanning and policy-based release blocking
 - [ ] Security response process and disclosure channel
 - [ ] Backup/restore and recovery tests
