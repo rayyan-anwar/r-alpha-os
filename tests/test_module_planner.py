@@ -35,6 +35,12 @@ class ModulePlannerTests(unittest.TestCase):
         path.mkdir()
         (path / "module.json").write_text(json.dumps(data), encoding="utf-8")
 
+    def test_rejects_missing_catalog_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog, errors = MODULE.load_catalog(Path(tmp) / "missing")
+            self.assertEqual(catalog, {})
+            self.assertTrue(any("catalog directory" in error for error in errors))
+
     def test_resolves_dependencies_before_target(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
