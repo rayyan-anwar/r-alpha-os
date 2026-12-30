@@ -14,7 +14,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 ## Milestone 1: Desktop bootable prototype
 - [x] Select Kubuntu 26.04 LTS / KDE Plasma / Wayland baseline
 - [x] Add experimental live image build script and workflow
-- [x] Verify hosted image build succeeds on GitHub Actions (run 52554609143; a later rebuild for commit 004a471e is still running)
+- [x] Verify hosted image build succeeds on GitHub Actions (run 52554609143; a later rebuild for commit cf1228a7 is still running)
 - [x] Inspect generated ISO filesystem, SHA-256 and El Torito boot catalog (VM boot remains a separate pending gate)
 - [ ] Boot ISO in a clean VM (UEFI and legacy where supported)
 - [ ] Verify display, keyboard, pointer, storage, networking, audio and suspend
@@ -78,7 +78,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 
 ## Current build caveats
 
-- A hosted amd64 ISO build and its checksum/El Torito integrity checks passed (run 52554609143). A later rebuild is in progress; neither result establishes successful VM boot.
+- A hosted amd64 ISO build and its checksum/El Torito integrity checks passed (run 52554609143). A later rebuild for commit cf1228a7 is in progress; neither result establishes successful VM boot.
 - The generated ISO still requires UEFI live-session, installation, recovery and hardware qualification before release.
 - No physical-device compatibility, Secure Boot signing, OTA update system, installer or mobile image is claimed.
 - The module manifest is metadata only; it does not install or execute modules.
