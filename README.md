@@ -32,7 +32,7 @@ R-Alpha deliberately reuses the maintained Kubuntu/Ubuntu and KDE foundations in
 
 - Desktop target: Kubuntu 26.04 LTS / KDE Plasma / Wayland, x86_64.
 - Mobile research target: AOSP on explicitly supported devices, later.
-- Module manifest v0.1 is metadata only; `ralpha-module` provides a read-only local dependency planner, not an installer.
+- Module manifest v0.1 is metadata only; `ralpha-module` validates manifests, plans dependencies and stores local enable/disable preferences. It does not install or execute modules.
 - `ralpha-doctor` provides offline, read-only system diagnostics without telemetry.
 - `ralpha-security-check` provides a limited read-only local security posture snapshot; it is not a security certification. See [Security Check](docs/SECURITY-CHECK.md).
 - Original project code is intended to use Apache-2.0; third-party components retain their upstream licenses.
