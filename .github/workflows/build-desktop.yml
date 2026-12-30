@@ -1,11 +1,11 @@
 name: Build R-Alpha OS desktop prototype
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "scripts/build-desktop-iso.sh"\n      - "scripts/generate-sbom.py"
+      - "scripts/build-desktop-iso.sh"
+      - "scripts/generate-sbom.py"
       - "core/diagnostics/**"
       - "scripts/ralpha-profile"
       - "scripts/ralpha-module"
@@ -15,14 +15,11 @@ on:
       - "desktop/profiles/**"
       - "desktop/look-and-feel/**"
       - ".github/workflows/build-desktop.yml"
-
 permissions:
   contents: read
-
 concurrency:
-  group: ralpha-desktop-image-${{ github.ref }}
+  group: ralpha-desktop-image-\${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-26.04
@@ -35,12 +32,17 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xorriso
       - name: Verify ISO checksum and boot catalog
         run: bash scripts/verify-desktop-iso.sh dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso
+      - name: Verify SBOM checksum and JSON
+        run: |
+          sha256sum --check dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.sbom.json.sha256
+          python3 -m json.tool dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.sbom.json >/dev/null
       - name: Publish build artifact
         uses: actions/upload-artifact@v4
         with:
           name: r-alpha-os-desktop-0.1.0-prealpha-amd64
           path: |
             dist/*.iso
-            dist/*.sha256\n            dist/*.sbom.json
+            dist/*.sha256
+            dist/*.sbom.json
           if-no-files-found: error
           retention-days: 7
