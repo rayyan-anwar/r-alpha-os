@@ -9,7 +9,7 @@ TimeFlow is an initial, local-only workspace snapshot utility. It stores a named
 - Validate a snapshot before restore.
 - Default restore mode is a dry run; launching requires explicit `--execute`.
 - Launches use argument arrays with no shell, and only commands resolved through the current PATH.
-- Snapshot writes use a temporary file followed by atomic replacement.
+- Snapshot writes use owner-only temporary files (`0600`) followed by atomic replacement.
 
 ## Example
 
@@ -41,7 +41,8 @@ python3 desktop/tools/ralpha-timeflow.py restore research --execute
 
 - TimeFlow does not inspect running windows or capture unsaved application state.
 - It does not restore window geometry, virtual desktops, browser sessions or files.
-- Snapshot JSON is user data. Review it before execution; applications may interpret their arguments in application-specific ways.
+- Snapshot JSON is user data stored with owner-only file permissions. Review it before execution; applications may interpret their arguments in application-specific ways.
+- Restore exits with a non-zero status if any requested executable is missing or fails to launch.
 - Only save commands and arguments you trust. TimeFlow itself never invokes a shell.
 - This prototype is not a backup system and does not replace filesystem snapshots or recovery media.
 
