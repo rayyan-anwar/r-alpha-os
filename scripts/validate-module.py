@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-MODULE_ID = re.compile(r"^[a-z0-9]+(?:\\.[a-z0-9-]+)+$")
-VERSION = re.compile(r"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$")
+MODULE_ID = re.compile(r"^[a-z0-9]+(?:\.[a-z0-9-]+)+$")
+VERSION = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$")
 PLATFORMS = {"desktop", "mobile", "both"}
 TYPES = {"application", "theme", "widget", "service", "ai"}
 PERMISSIONS = {
@@ -80,7 +80,7 @@ def main():
         return 2
     errors = validate(data)
     if errors:
-        print("\\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
+        print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
     print(f"Valid module manifest: {path}")
     return 0
