@@ -1,3 +1,15 @@
-# Scripts
+# Development scripts
 
-Build and development scripts will be added after the desktop base distribution and release target are pinned.
+## Local module catalog
+
+The module command works against a local catalog containing one directory per module, each with a module.json manifest:
+
+```sh
+python scripts/ralpha-module --catalog sdk/examples list
+python scripts/ralpha-module --catalog sdk/examples plan org.ralpha.example-theme
+python scripts/ralpha-module --catalog sdk/examples status
+python scripts/ralpha-module --catalog sdk/examples disable org.ralpha.example-theme
+python scripts/ralpha-module --catalog sdk/examples enable org.ralpha.example-theme
+```
+
+Activation preferences are stored per user in ~/.config/ralpha-os/modules.json (or under XDG_CONFIG_HOME). Use --state-file to select another file. These commands only record preferences; they do not install, execute, start or stop modules.
