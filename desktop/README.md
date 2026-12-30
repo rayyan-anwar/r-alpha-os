@@ -31,7 +31,7 @@ On a compatible Ubuntu 26.04 host with root access:
 sudo bash scripts/build-desktop-iso.sh
 ```
 
-Output and SHA-256 checksum are written to `dist/`. Verify the checksum and El Torito boot catalog with `sudo apt-get install xorriso` followed by `bash scripts/verify-desktop-iso.sh dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso`.
+Output, SHA-256 checksum, CycloneDX 1.5 SBOM and SBOM checksum are written to `dist/`. The SBOM is built from the image's installed dpkg package inventory; it is not a vulnerability scan. Verify the checksum and El Torito boot catalog with `sudo apt-get install xorriso` followed by `bash scripts/verify-desktop-iso.sh dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso`.
 
 ## First boot acceptance checklist
 
