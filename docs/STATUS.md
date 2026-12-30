@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 32 automated Python tests are now included; the latest CI result is pending; hosted ISO integrity checks pass. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 32 automated Python tests pass; hosted ISO integrity checks pass. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
@@ -34,7 +34,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Project validation passed at commit `6ee0e02720f5292487fb75d6ffe5a6fad5e2573a`, including 23 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
 - TimeFlow hardening: snapshots are written atomically with owner-only `0600` permissions; restore returns a non-zero exit when an application is missing. Regression tests cover both behaviours.
 - The build pipeline is being extended to generate a CycloneDX 1.5 SBOM from the built image's installed dpkg inventory and publish its checksum. CI must pass before this is treated as verified. This inventory is not a vulnerability scan or signature. The planner rejects a missing or non-directory catalog path instead of reporting an empty catalog.
-- Latest Project validation passed at commit `004a471e749092eefe0e675dceb53ac96b1700a3`, including the 27 tests that passed at that commit, module manifest validation, diagnostics JSON, profile CLI, script syntax, Plasma metadata and layout syntax. [Validation run](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52657057259).
+- Latest Project validation passed at commit `ac12e90e73881684278fc40210666135b2d6786f`, including all 32 Python tests, module manifest validation, diagnostics JSON, profile CLI, script syntax, Plasma metadata and layout syntax. [Validation run](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52658574927).
 - Hosted desktop build run [52554609143](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143) completed successfully for commit `fcfa2dcdf360ae3ee418a284717c8cd0af484ded`.
 - Generated artifact: `r-alpha-os-desktop-0.1.0-prealpha-amd64.zip` (5,081,779,457 bytes; contains the ISO and `.sha256` file). [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143/artifacts/18161545985). GitHub artifact retention is 7 days from upload (expires 2027-01-05 16:08 UTC).
 - ISO SHA-256 recorded by the build: `ef61cda3249e126981c1e252f783ea137cbb6b1f6e38a2677d62786f8b3d1287`. The workflow ran `sha256sum --check`, `file` ISO 9660 recognition and `xorriso -report_el_torito`; all passed.
