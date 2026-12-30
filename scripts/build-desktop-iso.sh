@@ -10,7 +10,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
   exit 1
 fi
 
-for command in apt-get cp install sha256sum find; do
+for command in apt-get cp install sha256sum find python3; do
   command -v "$command" >/dev/null || {
     echo "Missing required command: $command" >&2
     exit 1
