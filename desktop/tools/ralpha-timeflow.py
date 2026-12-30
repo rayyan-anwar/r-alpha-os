@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,9 +61,19 @@ def save_snapshot(directory, name, applications):
     if errors:
         raise ValueError("; ".join(errors))
     directory.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    os.replace(temporary, path)
+    fd, temporary = tempfile.mkstemp(prefix=f".{name}.", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(json.dumps(data, indent=2) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
     return path
 
 
@@ -133,7 +144,7 @@ def main(argv=None):
             results = restore_snapshot(data, dry_run=not args.execute)
             for executable, status in results:
                 print(f"{status}: {executable}")
-            if any(status == "failed" for _, status in results):
+            if any(status in {"missing", "failed"} for _, status in results):
                 return 1
         elif args.command == "delete":
             path = snapshot_path(args.directory, args.name)
