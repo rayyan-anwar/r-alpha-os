@@ -29,20 +29,22 @@ Architecture: amd64
 
     def test_rejects_incomplete_installed_record(self):
         with self.assertRaisesRegex(ValueError, "missing Package"):
-            SBOM.components_from_status("Package: broken\\nStatus: install ok installed\\n")
+            SBOM.components_from_status("Package: broken\nStatus: install ok installed\n")
 
     def test_rejects_empty_inventory(self):
         with self.assertRaisesRegex(ValueError, "no installed packages"):
-            SBOM.components_from_status("Package: absent\\nStatus: deinstall ok config-files\\n")
+            SBOM.components_from_status("Package: absent\nStatus: deinstall ok config-files\n")
+
+    def test_encodes_purl_reserved_characters(self):
+        components = SBOM.components_from_status(
+            "Package: demo\nStatus: install ok installed\nVersion: 1:2.0+ubuntu1\nArchitecture: amd64\n"
+        )
+        self.assertIn("@1%3A2.0+ubuntu1?arch=amd64", components[0]["purl"])
 
     def test_writes_valid_cyclonedx_json(self):
         with tempfile.TemporaryDirectory() as tmp:
-            source = Path(tmp) / "status"
-            target = Path(tmp) / "sbom.json"
-            source.write_text(
-                "Package: bash\\nStatus: install ok installed\\nVersion: 5.2\\nArchitecture: amd64\\n",
-                encoding="utf-8",
-            )
+            source, target = Path(tmp) / "status", Path(tmp) / "sbom.json"
+            source.write_text("Package: bash\nStatus: install ok installed\nVersion: 5.2\nArchitecture: amd64\n", encoding="utf-8")
             result = SBOM.build_sbom(source)
             target.write_text(json.dumps(result), encoding="utf-8")
             parsed = json.loads(target.read_text(encoding="utf-8"))
