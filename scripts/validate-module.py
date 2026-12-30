@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-MODULE_ID = re.compile(r"^[a-z0-9]+(?:\.[a-z0-9-]+)+$")
-VERSION = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$")
+MODULE_ID = re.compile(r"^[a-z0-9]+(?:\\.[a-z0-9-]+)+$")
+VERSION = re.compile(r"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$")
 PLATFORMS = {"desktop", "mobile", "both"}
 TYPES = {"application", "theme", "widget", "service", "ai"}
 PERMISSIONS = {
@@ -34,9 +34,14 @@ def validate(data):
         errors.append("id must be a reverse-domain identifier")
     if "version" in data and (not isinstance(data["version"], str) or not VERSION.fullmatch(data["version"])):
         errors.append("version must be semantic major.minor.patch")
-    for field in ("name", "description", "license"):
-        if field in data and (not isinstance(data[field], str) or not data[field].strip()):
+    for field, limit in (("name", 80), ("description", 500)):
+        value = data.get(field)
+        if not isinstance(value, str) or not value.strip():
             errors.append(field + " must be a non-empty string")
+        elif len(value) > limit:
+            errors.append(f"{field} must be at most {limit} characters")
+    if "license" in data and (not isinstance(data["license"], str) or not data["license"].strip()):
+        errors.append("license must be a non-empty string")
     if "platform" in data and (not isinstance(data["platform"], str) or data["platform"] not in PLATFORMS):
         errors.append("platform must be desktop, mobile, or both")
     if "type" in data and (not isinstance(data["type"], str) or data["type"] not in TYPES):
@@ -75,7 +80,7 @@ def main():
         return 2
     errors = validate(data)
     if errors:
-        print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
+        print("\\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
     print(f"Valid module manifest: {path}")
     return 0
