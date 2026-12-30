@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-ROOT="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")/.." && pwd)"
-WORKDIR="\${WORKDIR:-$ROOT/build/kubuntu-live}"
-DISTDIR="\${DISTDIR:-$ROOT/dist}"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+WORKDIR="${WORKDIR:-$ROOT/build/kubuntu-live}"
+DISTDIR="${DISTDIR:-$ROOT/dist}"
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run this script as root (for example: sudo scripts/build-desktop-iso.sh)." >&2
   exit 1
@@ -34,12 +34,12 @@ install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/metadata.json" "$WORKDIR/
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/contents/layouts/org.kde.plasma.desktop-layout.js" "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"
 "$WORKDIR/auto/build"
 mapfile -t images < <(find "$WORKDIR" -maxdepth 1 -type f -name '*.iso' -print)
-if [[ "\${#images[@]}" -ne 1 ]]; then
-  printf 'Expected one ISO output, found %s. Inspect %s for build output.\n' "\${#images[@]}" "$WORKDIR" >&2
+if [[ "${#images[@]}" -ne 1 ]]; then
+  printf 'Expected one ISO output, found %s. Inspect %s for build output.\n' "${#images[@]}" "$WORKDIR" >&2
   exit 1
 fi
 OUTPUT="$DISTDIR/r-alpha-os-desktop-0.1.0-prealpha-amd64.iso"
-install -m 0644 "\${images[0]}" "$OUTPUT"
+install -m 0644 "${images[0]}" "$OUTPUT"
 sha256sum "$OUTPUT" > "$OUTPUT.sha256"
 STATUS_DB="$WORKDIR/chroot/var/lib/dpkg/status"
 SBOM="$DISTDIR/r-alpha-os-desktop-0.1.0-prealpha-amd64.sbom.json"
