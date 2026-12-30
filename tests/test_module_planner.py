@@ -79,6 +79,28 @@ class ModulePlannerTests(unittest.TestCase):
             self.assertEqual(catalog, {})
             self.assertTrue(errors)
 
+    def test_modules_are_enabled_by_default_and_can_be_disabled(self):
+        state = {"schema_version": 1, "modules": {}}
+        self.assertTrue(MODULE.module_enabled(state, "org.ralpha.theme"))
+        state["modules"]["org.ralpha.theme"] = False
+        self.assertFalse(MODULE.module_enabled(state, "org.ralpha.theme"))
+
+    def test_state_round_trip_is_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config" / "modules.json"
+            state = {"schema_version": 1, "modules": {"org.ralpha.theme": False}}
+            MODULE.save_state(path, state)
+            self.assertEqual(MODULE.load_state(path), state)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
+    def test_rejects_corrupt_state_without_overwriting_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "modules.json"
+            path.write_text("{broken", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "cannot read module state"):
+                MODULE.load_state(path)
+            self.assertEqual(path.read_text(encoding="utf-8"), "{broken")
+
 
 if __name__ == "__main__":
     unittest.main()
