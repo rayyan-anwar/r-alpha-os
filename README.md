@@ -7,7 +7,7 @@ R-Alpha OS is an open-source, modular operating-system project. **The desktop is
 
 ## Project status
 
-**Pre-alpha foundation, not a finished or bootable OS release.** The repository currently contains architecture and governance documents, a module-manifest specification and validator, six APT-backed profile presets, an initial KDE Plasma panel layout package, and an experimental desktop image-build pipeline. The image pipeline has not yet been verified by a successful hosted build and VM boot test.
+**Experimental pre-alpha image built; VM boot and installation are not yet qualified.** The repository contains architecture and governance documents, a module-manifest specification and validator, six APT-backed profile presets, an initial KDE Plasma panel layout package, and a hosted amd64 desktop image build. The ISO checksum and El Torito boot-catalog checks passed in GitHub Actions. This does not establish a successful live boot or safe installation. [Download the current pre-alpha artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143/artifacts/18161545985) (temporary GitHub Actions artifact).
 
 ## Product direction
 
