@@ -18,6 +18,8 @@ validate = VALIDATOR.validate
 def load_catalog(root):
     catalog = {}
     errors = []
+    if not root.is_dir():
+        return catalog, [f"catalog directory does not exist or is not a directory: {root}"]
     for path in sorted(root.glob("*/module.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -73,7 +75,7 @@ def main():
 
     catalog, errors = load_catalog(args.catalog)
     if errors:
-        print("\n".join(errors), file=sys.stderr)
+        print("\\n".join(errors), file=sys.stderr)
         return 2
     if args.command == "list":
         for module_id, module in sorted(catalog.items()):
