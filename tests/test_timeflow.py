@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import tempfile
+import stat
 import unittest
 from pathlib import Path
 
@@ -15,7 +16,10 @@ class TimeFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             apps = [{"executable": "firefox", "args": ["--new-window"]}]
             TIMEFLOW.save_snapshot(Path(tmp), "research", apps)
+            saved = Path(tmp) / "research.json"
             self.assertEqual(TIMEFLOW.load_snapshot(Path(tmp), "research")["applications"], apps)
+            self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
+            self.assertFalse(list(Path(tmp).glob("*.tmp")))
 
     def test_rejects_path_as_executable(self):
         data = {"schema": 1, "applications": [{"executable": "/bin/sh", "args": []}]}
@@ -33,6 +37,10 @@ class TimeFlowTests(unittest.TestCase):
         data = {"schema": 1, "applications": [{"executable": "python3", "args": ["--version"]}]}
         results = TIMEFLOW.restore_snapshot(data)
         self.assertEqual(results[0][1], "ready")
+
+    def test_missing_application_is_reported_as_failure(self):
+        data = {"schema": 1, "applications": [{"executable": "ralpha-command-that-does-not-exist", "args": []}]}
+        self.assertEqual(TIMEFLOW.restore_snapshot(data)[0][1], "missing")
 
     def test_rejects_too_many_applications(self):
         data = {"schema": 1, "applications": [{"executable": "app", "args": []}] * 65}
