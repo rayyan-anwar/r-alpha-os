@@ -1,7 +1,7 @@
 # Project Status
 
-**Last reviewed:** 2026-12-29  
-**Overall estimate:** 18% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
+**Last reviewed:** 2026-12-30  
+**Overall estimate:** 19% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
 
@@ -12,13 +12,13 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Workstream | Estimate | Evidence / remaining gate |
 |---|---:|---|
 | Open-source foundation and governance | 100% | Public repository, Apache-2.0 license, contribution and security docs |
-| Desktop image pipeline | 22% | Build script now stages release identity, diagnostics, profile tooling, Plasma layout and module planner; successful ISO build and VM boot are not yet verified |
+| Desktop image pipeline | 40% | First amd64 ISO built successfully; SHA-256 and El Torito boot-catalog checks passed in GitHub Actions. UEFI VM boot, installation and hardware remain unverified |
 | Desktop experience | 7% | Initial Plasma panel layout and read-only offline system diagnostics; full shell, settings, window management and visual system remain |
 | Modularity and profiles | 32% | Manifest/schema/validator, six APT profiles and a tested local dependency planner; no signed catalog, permission UI or transactional installer |
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 5% | Automated checks pass; ISO boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 8% | 23 automated Python tests pass; hosted ISO integrity checks pass. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
@@ -32,7 +32,12 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - `ralpha-doctor` provides read-only offline diagnostics for OS identity, kernel, architecture, desktop session, selected commands, root disk and memory. It sends no telemetry and makes no changes; tests cover its parser and JSON output.
 - `ralpha-module` validates a local catalog and resolves dependency-first install plans. It rejects invalid manifests, missing dependencies and cycles. It is read-only and never executes or installs module code.
 - Project validation passed at commit `6ee0e02720f5292487fb75d6ffe5a6fad5e2573a`, including 23 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
-- A hosted desktop ISO build was started for commit `fcfa2dc` and remains in progress; ISO generation, checksum/boot-catalog verification and clean VM boot are not yet confirmed.
+- Hosted desktop build run [52554609143](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143) completed successfully for commit `fcfa2dcdf360ae3ee418a284717c8cd0af484ded`.
+- Generated artifact: `r-alpha-os-desktop-0.1.0-prealpha-amd64.zip` (5,081,779,457 bytes; contains the ISO and `.sha256` file). [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143/artifacts/18161545985). GitHub artifact retention is 7 days from upload (expires 2027-01-05 16:08 UTC).
+- ISO SHA-256 recorded by the build: `ef61cda3249e126981c1e252f783ea137cbb6b1f6e38a2677d62786f8b3d1287`. The workflow ran `sha256sum --check`, `file` ISO 9660 recognition and `xorriso -report_el_torito`; all passed.
+- The uploaded ZIP has a separate artifact digest: `sha256:aa1863882e9fea438f6dd4034c81a3de7e4e4e068f2c26c16497d37d8059acc0`.
+- This proves image generation and basic ISO structure only. It does not prove a successful live boot, GUI startup, install, recovery or physical hardware compatibility.
+- Build logs contain non-fatal ISO volume-label and Joliet-symlink warnings; review and clean these up in a later build rather than treating them as boot failures.
 
 ## Definition of 100%
 
@@ -47,9 +52,9 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 
 ## Immediate release gates
 
-1. Complete the current GitHub Actions desktop image build.
-2. Inspect the ISO, verify checksum and boot it in a clean UEFI VM.
-3. Fix all build and boot blockers before adding more features.
+1. Download the artifact before its 2027-01-05 expiry and boot the ISO in a clean UEFI VM.
+2. Record live-session, graphics, keyboard, pointer, storage, network, audio, shutdown and reboot results.
+3. Fix any boot blockers and review non-fatal ISO volume-label/Joliet warnings.
 4. Implement and test the desktop shell in vertical slices.
 5. Add installer, recovery, signing and update flows before any public alpha installation recommendation.
 
