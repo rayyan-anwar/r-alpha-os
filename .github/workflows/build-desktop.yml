@@ -37,7 +37,7 @@ jobs:
           sha256sum --check dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.sbom.json.sha256
           python3 -m json.tool dist/r-alpha-os-desktop-0.1.0-prealpha-amd64.sbom.json >/dev/null
       - name: Publish build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r-alpha-os-desktop-0.1.0-prealpha-amd64
           path: |
