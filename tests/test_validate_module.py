@@ -35,6 +35,14 @@ class ModuleManifestTests(unittest.TestCase):
         self.manifest["permissions"] = [{"unexpected": "object"}]
         self.assertTrue(validate(self.manifest))
 
+    def test_rejects_name_over_schema_limit(self):
+        self.manifest["name"] = "x" * 81
+        self.assertTrue(any("name must be at most 80" in error for error in validate(self.manifest)))
+
+    def test_rejects_description_over_schema_limit(self):
+        self.manifest["description"] = "x" * 501
+        self.assertTrue(any("description must be at most 500" in error for error in validate(self.manifest)))
+
 
 if __name__ == "__main__":
     unittest.main()
