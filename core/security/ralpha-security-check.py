@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 
-def run(command, runner=subprocess.run):
+def run(command, runner=subprocess.run, which=shutil.which):
     """Run a fixed, non-shell command and return a normalized result."""
-    if not shutil.which(command[0]):
+    if not which(command[0]):
         return None
     try:
         return runner(command, capture_output=True, text=True, check=False, timeout=5)
@@ -22,7 +22,7 @@ def inspect_system(runner=subprocess.run, which=shutil.which, root_mount="/"):
     checks = {}
 
     if which("mokutil"):
-        result = run(["mokutil", "--sb-state"], runner)
+        result = run(["mokutil", "--sb-state"], runner, which)
         output = (result.stdout + result.stderr).lower() if result else ""
         if "enabled" in output and "disabled" not in output:
             checks["secure_boot"] = {"status": "enabled", "detail": "Firmware reports Secure Boot enabled."}
@@ -34,7 +34,7 @@ def inspect_system(runner=subprocess.run, which=shutil.which, root_mount="/"):
         checks["secure_boot"] = {"status": "unknown", "detail": "mokutil is unavailable."}
 
     if which("aa-status"):
-        result = run(["aa-status", "--enabled"], runner)
+        result = run(["aa-status", "--enabled"], runner, which)
         checks["apparmor"] = {
             "status": "enabled" if result and result.returncode == 0 else "unknown" if result is None else "disabled",
             "detail": "AppArmor kernel support check.",
@@ -43,7 +43,7 @@ def inspect_system(runner=subprocess.run, which=shutil.which, root_mount="/"):
         checks["apparmor"] = {"status": "unknown", "detail": "aa-status is unavailable."}
 
     if which("ufw"):
-        result = run(["ufw", "status"], runner)
+        result = run(["ufw", "status"], runner, which)
         output = result.stdout.lower() if result else ""
         if result and "status: active" in output:
             status = "active"
@@ -57,12 +57,12 @@ def inspect_system(runner=subprocess.run, which=shutil.which, root_mount="/"):
 
     source = None
     if which("findmnt"):
-        result = run(["findmnt", "-n", "-o", "SOURCE", "--target", root_mount], runner)
+        result = run(["findmnt", "-n", "-o", "SOURCE", "--target", root_mount], runner, which)
         if result and result.returncode == 0:
             source = result.stdout.strip().splitlines()[0] if result.stdout.strip() else None
     if source and source.startswith("/dev/mapper/") and which("cryptsetup"):
         mapper = Path(source).name
-        result = run(["cryptsetup", "status", mapper], runner)
+        result = run(["cryptsetup", "status", mapper], runner, which)
         encrypted = bool(result and result.returncode == 0 and "is active" in result.stdout.lower())
         checks["root_encryption"] = {
             "status": "encrypted" if encrypted else "unknown",
@@ -74,7 +74,7 @@ def inspect_system(runner=subprocess.run, which=shutil.which, root_mount="/"):
         checks["root_encryption"] = {"status": "unknown", "detail": "Root block-device mapping could not be determined."}
 
     if which("systemctl"):
-        result = run(["systemctl", "is-active", "ssh.service"], runner)
+        result = run(["systemctl", "is-active", "ssh.service"], runner, which)
         status = "active" if result and result.returncode == 0 else "inactive" if result and result.returncode != 0 else "unknown"
         checks["ssh_service"] = {"status": status, "detail": "Checks the conventional ssh.service unit only."}
     else:
