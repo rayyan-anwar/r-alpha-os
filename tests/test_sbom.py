@@ -39,7 +39,7 @@ Architecture: amd64
         components = SBOM.components_from_status(
             "Package: demo\nStatus: install ok installed\nVersion: 1:2.0+ubuntu1\nArchitecture: amd64\n"
         )
-        self.assertIn("@1%3A2.0+ubuntu1?arch=amd64", components[0]["purl"])
+        self.assertIn("@1%3A2.0%2Bubuntu1?arch=amd64", components[0]["purl"])
 
     def test_writes_valid_cyclonedx_json(self):
         with tempfile.TemporaryDirectory() as tmp:
