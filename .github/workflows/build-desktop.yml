@@ -18,7 +18,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ralpha-desktop-image-\${{ github.ref }}
+  group: ralpha-desktop-image-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
