@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 3% | Read-only hardware/firmware preflight is implemented and bundled; disk partitioning, installation, recovery and rollback are not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 57 automated Python tests passed, including dependency-safe activation, real CLI integration, profile-install confirmation, image-staging contract checks and five installation-preflight tests. [Validation run 53007439533](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53007439533) passed all 52 tests and the remaining CI checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 58 automated Python tests passed, including dependency-safe activation, real CLI integration, profile-install confirmation, image-staging contract checks and five installation-preflight tests. [Validation run 53007439533](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53007439533) passed all 52 tests and the remaining CI checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
