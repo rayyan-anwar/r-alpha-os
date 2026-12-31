@@ -31,6 +31,7 @@ install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" "$WORKDIR/config/in
 install -D -m 0755 "$ROOT/core/security/ralpha-security-check.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-security-check"
 install -D -m 0755 "$ROOT/scripts/ralpha-module" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-module"
 install -D -m 0644 "$ROOT/scripts/validate-module.py" "$WORKDIR/config/includes.chroot/usr/bin/validate-module.py"
+install -D -m 0644 "$ROOT/sdk/examples/example-theme/module.json" "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/modules/example-theme/module.json"
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/metadata.json" "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/metadata.json"
 install -D -m 0644 "$ROOT/desktop/look-and-feel/ralpha/contents/layouts/org.kde.plasma.desktop-layout.js" "$WORKDIR/config/includes.chroot/usr/share/plasma/look-and-feel/org.ralpha.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"
 "$WORKDIR/auto/build"
