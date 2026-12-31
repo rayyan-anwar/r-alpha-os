@@ -67,11 +67,12 @@ This is an experimental pre-alpha image. It is not yet signed, reproducible from
 
 ## Local module catalog planner
 
-The image includes `ralpha-module` and the manifest validator. Point it at a local catalog containing one folder per module:
+The image includes `ralpha-module` and the manifest validator. Review declared permissions and dependencies before changing local activation preferences:
 
 ```bash
 ralpha-module --catalog /path/to/catalog list
 ralpha-module --catalog /path/to/catalog plan org.ralpha.example-theme
+ralpha-module --catalog /path/to/catalog review org.ralpha.example-theme
 ```
 
-This validates manifests and displays dependency order only. It does not download, install, remove or execute modules. Signature verification, a trusted catalog, permissions UI, transactional install and rollback are still required before enabling installation.
+This validates manifests, displays dependency order and reviews declared permissions. It does not download, install, remove or execute modules. Signature verification, a trusted catalog, permissions UI, transactional install and rollback are still required before enabling installation.
