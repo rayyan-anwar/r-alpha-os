@@ -1,6 +1,6 @@
 # Project Status
 
-**Last reviewed:** 2026-12-30  
+**Last reviewed:** 2026-12-31  
 **Overall estimate:** 20% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 42 automated Python tests pass; hosted ISO integrity checks pass. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 42 automated Python tests passed before the latest dependency-safety change; latest dependency-safety tests are queued. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
@@ -31,12 +31,12 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - Profile test import failure was fixed; Project validation passed at commit `d6f3e1355d0f5aa84fb3e2af1ec3c00436145a7a`.
 - `ralpha-security-check` provides read-only local checks for Secure Boot, AppArmor, UFW, root-device encryption detection and the conventional SSH service. Unknown or unsupported states remain unknown; this is not a penetration test, enforcement mechanism or security certification.
 - `ralpha-doctor` provides read-only offline diagnostics for OS identity, kernel, architecture, desktop session, selected commands, root disk and memory. It sends no telemetry and makes no changes; tests cover its parser and JSON output.
-- `ralpha-module` validates a local catalog, resolves dependency-first plans, and stores per-user enable/disable preferences atomically with owner-only file permissions. Preference changes do not install, start, stop or execute modules. It rejects invalid manifests, missing dependencies and cycles.
+- `ralpha-module` validates a local catalog, resolves dependency-first plans, and stores per-user enable/disable preferences atomically with owner-only file permissions. Enabling a module enables its dependencies; disabling a dependency is blocked while an enabled module needs it. Preference changes do not install, start, stop or execute modules. It rejects invalid manifests, missing dependencies and cycles.
 - Project validation passed at commit `6ee0e02720f5292487fb75d6ffe5a6fad5e2573a`, including 23 Python tests, module planner smoke test, diagnostics JSON smoke test, profile CLI, build-script syntax, Plasma metadata and layout syntax.
 - TimeFlow hardening: snapshots are written atomically with owner-only `0600` permissions; restore returns a non-zero exit when an application is missing. Regression tests cover both behaviours.
 - The build pipeline generates a CycloneDX 1.5 SBOM from the built image's installed dpkg inventory and publishes its checksum. The SBOM inventory is not a vulnerability scan or signature. The image staging script now includes the read-only security checker. The planner rejects a missing or non-directory catalog path instead of reporting an empty catalog. Module activation preference storage now has regression coverage for default-enabled behaviour, persistence, file permissions and corrupt-state rejection. [Validation run 52791565437](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791565437) passed all 42 Python tests, the module enable/disable CLI smoke test, and the remaining CI checks.
 - Project validation at commit `45d2800ee25492ae115c95a6c6ce8853db94dc24` passed all 34 Python tests, module manifest validation, diagnostics JSON, profile CLI, script syntax, Plasma metadata and layout syntax. [Validation run](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52658993597).
-- A read-only security posture checker and five regression tests were added. Validation run [52790244383](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52790244383) passed all 39 Python tests, the security-checker JSON smoke test, and all existing validation steps. The desktop image rebuild that includes the checker and module preference code is tracked in [build run 52791304013](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013); it is still running.
+- A read-only security posture checker and five regression tests were added. Validation run [52790244383](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52790244383) passed all 39 Python tests, the security-checker JSON smoke test, and all existing validation steps. The desktop image build at [run 52791304013](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013) completed successfully. ISO and SBOM checksum/JSON verification passed, and the artifact was published at [artifact 18258738182](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182). This build used commit `d0ead0f0a4d199a6baf6cceba1845bd669ba2cf1` and therefore predates the dependency-safety change now in `main`.
 - Hosted desktop build run [52554609143](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143) completed successfully for commit `fcfa2dcdf360ae3ee418a284717c8cd0af484ded`.
 - Generated artifact: `r-alpha-os-desktop-0.1.0-prealpha-amd64.zip` (5,081,779,457 bytes; contains the ISO and `.sha256` file). [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143/artifacts/18161545985). GitHub artifact retention is 7 days from upload (expires 2027-01-05 16:08 UTC).
 - ISO SHA-256 recorded by the build: `ef61cda3249e126981c1e252f783ea137cbb6b1f6e38a2677d62786f8b3d1287`. The workflow ran `sha256sum --check`, `file` ISO 9660 recognition and `xorriso -report_el_torito`; all passed.
@@ -55,9 +55,16 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - AOSP mobile edition on supported devices, with verified core hardware functions and OTA updates.
 - Cross-device integration, release documentation and maintainers/community process.
 
+## Latest image evidence
+
+- [Build run 52791304013](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013) succeeded. ISO SHA-256: `635d9a7c1df5bf862beb9247fbcbe62b8ad2ee001ce9ee058abfd372fcdcc2c9`.
+- CycloneDX SBOM contains 2,283 installed-package entries. SBOM SHA-256: `67b70f854a4d73bb5b022ed97f6a5b15c151d140a7c9431b6c6e3af6377da747`.
+- Artifact ZIP digest: `sha256:16bbc038481b6cf5da3ef2713f6cf225553f9c82fe2026291aa3040f78807ee1`; size 5,081,839,693 bytes; expires 2027-01-06 16:49 UTC.
+- [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182).
+
 ## Immediate release gates
 
-1. Download the artifact before its 2027-01-05 expiry and boot the ISO in a clean UEFI VM.
+1. Download the latest artifact before its 2027-01-06 expiry and boot the ISO in a clean UEFI VM.
 2. Record live-session, graphics, keyboard, pointer, storage, network, audio, shutdown and reboot results.
 3. Fix any boot blockers and review non-fatal ISO volume-label/Joliet warnings.
 4. Implement and test the desktop shell in vertical slices.
