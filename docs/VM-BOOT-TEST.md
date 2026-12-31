@@ -37,7 +37,7 @@ This is the first runtime qualification gate for the experimental desktop image.
    ralpha-profile --list
    ralpha-module --catalog /usr/share/ralpha-os/modules list
    ```
-   The last command is expected to report an error if the image does not ship a module catalog; this is not a boot failure. Do not invent or create a catalog just to make this command pass.
+   The image includes one example manifest for local listing and dependency-plan checks. Its enable/disable commands only save user preferences; no theme is installed or executed.
 5. Test shutdown and reboot.
 6. Record the VM application/version, VM firmware mode, ISO SHA-256, results, screenshots and relevant logs.
 
