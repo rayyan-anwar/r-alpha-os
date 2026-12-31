@@ -111,6 +111,21 @@ def module_enabled(state, module_id):
     return state["modules"].get(module_id, True)
 
 
+def set_activation(catalog, state, target, enabled):
+    if enabled:
+        # Enabling a module also enables its complete dependency chain.
+        for module_id in resolve_order(catalog, target):
+            state["modules"][module_id] = True
+        return
+    # Refuse to leave any currently enabled module with a disabled dependency.
+    for module_id in sorted(catalog):
+        if module_id == target or not module_enabled(state, module_id):
+            continue
+        if target in resolve_order(catalog, module_id):
+            raise ValueError(f"cannot disable {target}: enabled module {module_id} depends on it")
+    state["modules"][target] = False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, required=True, help="directory containing one folder per module")
@@ -153,9 +168,9 @@ def main():
     try:
         state = load_state(args.state_file)
         if args.command in {"enable", "disable"}:
-            state["modules"][target] = args.command == "enable"
+            set_activation(catalog, state, target, args.command == "enable")
             save_state(args.state_file, state)
-            print(f"{target}: {'enabled' if state['modules'][target] else 'disabled'} (preference saved)")
+            print(f"{target}: {'enabled' if module_enabled(state, target) else 'disabled'} (preference saved)")
         elif target:
             print(f"{target}: {'enabled' if module_enabled(state, target) else 'disabled'} (local preference)")
         else:
