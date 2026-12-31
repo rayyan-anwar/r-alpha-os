@@ -21,7 +21,7 @@ ralpha-profile --show developer
 sudo ralpha-profile --install developer
 ```
 
-Apply the panel layout in a Plasma session with `ralpha-desktop-setup`. It provides a launcher, task manager, system tray, clock and show-desktop control using standard Plasma widgets. It is an initial layout, not a complete custom shell or full visual theme. Profiles use the configured Ubuntu/Kubuntu APT repositories. Review the package list before installation. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
+Apply the panel layout in a Plasma session with `ralpha-desktop-setup`. It provides a launcher, task manager, system tray, clock and show-desktop control using standard Plasma widgets. It is an initial layout, not a complete custom shell or full visual theme. Profiles use the configured Ubuntu/Kubuntu APT repositories. Installation displays the package list and requires confirmation; use `sudo ralpha-profile --install developer --yes` only when explicit non-interactive confirmation is intended. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
 
 ## Build
 
