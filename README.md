@@ -24,7 +24,7 @@ R-Alpha aims to combine useful workflows familiar from macOS, Windows and Linux:
 
 The first original-feature prototype, [R-Alpha TimeFlow](docs/TIMEFLOW.md), provides validated named application-workspace snapshots with dry-run restore. It is not yet a full session or backup system. See [Original Features](docs/ORIGINAL-FEATURES.md) for implementation contracts.
 
-See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification and [Project Status](docs/STATUS.md) for evidence-based completion estimates and release gates.
+See [Desktop Experience](docs/DESKTOP-EXPERIENCE.md) for the product specification, [UEFI VM Boot Test](docs/VM-BOOT-TEST.md) for the first runtime qualification procedure, and [Project Status](docs/STATUS.md) for evidence-based completion estimates and release gates.
 
 ## Foundation
 
