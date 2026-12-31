@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 45 automated Python tests passed, including dependency-safe activation checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 48 automated Python tests passed, including dependency-safe activation and profile-install confirmation checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
