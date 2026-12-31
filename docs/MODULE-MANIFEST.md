@@ -34,3 +34,14 @@ ralpha-module --catalog ./my-module-catalog plan org.ralpha.example-theme
 ```
 
 The planner validates manifests and calculates a dependency-first order. It rejects invalid manifests, missing dependencies and dependency cycles. It is deliberately read-only: it does not download packages, execute module code, install files or grant permissions. The command is a foundation for a future signed module manager, not a production installer.
+
+## Permission review (pre-alpha)
+
+Review a module and all of its dependencies before considering it for use:
+
+```bash
+ralpha-module --catalog ./my-module-catalog review org.ralpha.example-theme
+ralpha-module --catalog ./my-module-catalog review org.ralpha.example-theme --json
+```
+
+The review displays declared permissions, a conservative low/medium/high risk label, dependency order and local activation preferences. It is read-only. Risk labels are a review aid, not a security verdict: the tool cannot detect undeclared behavior, verify signatures, inspect package contents, or enforce sandboxing. No permissions are granted and no code is executed.
