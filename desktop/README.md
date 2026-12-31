@@ -57,7 +57,7 @@ The intended launcher, dock/taskbar, window management, search, settings, file m
 
 ## Release qualification
 
-See [Hardware Test Plan](../docs/HARDWARE-TEST-PLAN.md) and [Security Threat Model](../docs/SECURITY-THREAT-MODEL.md). These define tests and controls, not proof of implementation.
+See [VM Boot Test](../docs/VM-BOOT-TEST.md), [Hardware Test Plan](../docs/HARDWARE-TEST-PLAN.md) and [Security Threat Model](../docs/SECURITY-THREAT-MODEL.md). These define tests and controls, not proof of implementation.
 
 ## Safety
 
