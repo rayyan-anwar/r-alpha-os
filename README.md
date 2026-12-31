@@ -7,7 +7,7 @@ R-Alpha OS is an open-source, modular operating-system project. **The desktop is
 
 ## Project status
 
-**Experimental pre-alpha image built; VM boot and installation are not yet qualified.** The repository contains architecture and governance documents, a module-manifest specification and validator, six APT-backed profile presets, an initial KDE Plasma panel layout package, and a hosted amd64 desktop image build. The ISO checksum and El Torito boot-catalog checks passed in GitHub Actions. This does not establish a successful live boot or safe installation. [Download the current pre-alpha artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52554609143/artifacts/18161545985) (temporary GitHub Actions artifact).
+**Experimental pre-alpha image built; VM boot and installation are not yet qualified.** The repository contains architecture and governance documents, a module-manifest specification and validator, six APT-backed profile presets, an initial KDE Plasma panel layout package, and a hosted amd64 desktop image build. The ISO checksum, El Torito boot-catalog and SBOM checks passed in GitHub Actions. This does not establish a successful live boot or safe installation. [Download the latest pre-alpha artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182) (temporary GitHub Actions artifact, expires 2027-01-06).
 
 ## Product direction
 
@@ -32,7 +32,7 @@ R-Alpha deliberately reuses the maintained Kubuntu/Ubuntu and KDE foundations in
 
 - Desktop target: Kubuntu 26.04 LTS / KDE Plasma / Wayland, x86_64.
 - Mobile research target: AOSP on explicitly supported devices, later.
-- Module manifest v0.1 is metadata only; `ralpha-module` validates manifests, plans dependencies and stores local enable/disable preferences. It does not install or execute modules.
+- Module manifest v0.1 is metadata only; `ralpha-module` validates manifests, plans dependencies and stores local enable/disable preferences with dependency-safety checks. It does not install or execute modules.
 - `ralpha-doctor` provides offline, read-only system diagnostics without telemetry.
 - `ralpha-security-check` provides a limited read-only local security posture snapshot; it is not a security certification. See [Security Check](docs/SECURITY-CHECK.md).
 - Original project code is intended to use Apache-2.0; third-party components retain their upstream licenses.
