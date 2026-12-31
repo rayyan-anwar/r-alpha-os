@@ -31,8 +31,12 @@ class ModuleCliTests(unittest.TestCase):
         self.catalog = self.root / "catalog"
         self.catalog.mkdir()
         self.state = self.root / "modules.json"
-        self.write_module(manifest("org.ralpha.base"))
-        self.write_module(manifest("org.ralpha.ui", ["org.ralpha.base"]))
+        base = manifest("org.ralpha.base")
+        base["permissions"] = ["network"]
+        ui = manifest("org.ralpha.ui", ["org.ralpha.base"])
+        ui["permissions"] = ["filesystem:user", "ai:cloud"]
+        self.write_module(base)
+        self.write_module(ui)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -48,6 +52,17 @@ class ModuleCliTests(unittest.TestCase):
              "--state-file", str(self.state), *args],
             text=True, capture_output=True, check=False,
         )
+
+    def test_review_cli_reports_dependency_permissions_as_json(self):
+        result = self.run_cli("review", "org.ralpha.ui", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["dependency_order"], ["org.ralpha.base", "org.ralpha.ui"])
+        self.assertEqual(report["overall_declared_permission_risk"], "high")
+        permissions = [p["permission"] for m in report["modules"] for p in m["permissions"]]
+        self.assertEqual(permissions, ["network", "ai:cloud", "filesystem:user"])
+        self.assertFalse(self.state.exists())
+        self.assertTrue(report["limitations"])
 
     def test_enable_cli_enables_dependency_chain(self):
         result = self.run_cli("enable", "org.ralpha.ui")
