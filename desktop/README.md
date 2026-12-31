@@ -49,6 +49,8 @@ Do not mark the image as working until a clean VM boot verifies:
 - [ ] R-Alpha release metadata and profile tool are present
 - [ ] Logs and known issues are recorded
 
+The image also includes `ralpha-install-preflight`, a read-only check of architecture, RAM, free space and UEFI availability. It is not an installer and never changes disks or firmware; see [Installation preflight](../docs/INSTALL-PREFLIGHT.md).
+
 The image also includes `ralpha-doctor`, a read-only, offline diagnostic command. It reports basic OS identity, kernel, desktop-session, command, memory and root-disk information. See [R-Alpha Doctor](../docs/RALPHA-DOCTOR.md). It does not send telemetry or change system state.
 
 ## Product experience
