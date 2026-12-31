@@ -126,6 +126,52 @@ def set_activation(catalog, state, target, enabled):
     state["modules"][target] = False
 
 
+
+PERMISSION_RISK = {
+    "network": ("medium", "Can communicate with remote hosts."),
+    "notifications": ("low", "Can display notifications."),
+    "filesystem:user": ("high", "Can access user files."),
+    "camera": ("high", "Can access camera input."),
+    "microphone": ("high", "Can access microphone input."),
+    "location": ("high", "Can access location information."),
+    "clipboard": ("medium", "Can access clipboard contents."),
+    "device:bluetooth": ("medium", "Can communicate with nearby Bluetooth devices."),
+    "ai:local": ("medium", "Can invoke local AI services."),
+    "ai:cloud": ("high", "Can send permitted inputs to a remote AI provider."),
+}
+
+def build_permission_review(catalog, target, state):
+    order = resolve_order(catalog, target)
+    modules = []
+    for module_id in order:
+        module = catalog[module_id]
+        permissions = []
+        for permission in sorted(module["permissions"]):
+            level, reason = PERMISSION_RISK[permission]
+            permissions.append({"permission": permission, "risk": level, "reason": reason})
+        modules.append({
+            "id": module_id,
+            "name": module["name"],
+            "version": module["version"],
+            "enabled_preference": module_enabled(state, module_id),
+            "permissions": permissions,
+        })
+    risks = [p["risk"] for m in modules for p in m["permissions"]]
+    overall = "high" if "high" in risks else ("medium" if "medium" in risks else "low")
+    return {
+        "schema_version": 1,
+        "tool": "ralpha-module-review",
+        "module": target,
+        "dependency_order": order,
+        "overall_declared_permission_risk": overall,
+        "modules": modules,
+        "limitations": [
+            "This reviews declared permissions only and cannot detect undeclared behavior.",
+            "It does not verify signatures, provenance, sandboxing, or runtime access.",
+            "No permission is granted and no module code is downloaded, installed, or executed.",
+        ],
+    }
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, required=True, help="directory containing one folder per module")
@@ -140,6 +186,9 @@ def main():
     enable.add_argument("module_id")
     disable = sub.add_parser("disable", help="disable a module in local preferences only")
     disable.add_argument("module_id")
+    review = sub.add_parser("review", help="review declared permissions without installing")
+    review.add_argument("module_id")
+    review.add_argument("--json", action="store_true", help="emit machine-readable review")
     args = parser.parse_args()
 
     catalog, errors = load_catalog(args.catalog)
@@ -167,6 +216,22 @@ def main():
         return 2
     try:
         state = load_state(args.state_file)
+        if args.command == "review":
+            report = build_permission_review(catalog, target, state)
+            if args.json:
+                print(json.dumps(report, indent=2, sort_keys=True))
+            else:
+                print(f"Permission review: {target}")
+                print(f"Declared permission risk: {report['overall_declared_permission_risk'].upper()}")
+                for module in report["modules"]:
+                    state_label = "enabled" if module["enabled_preference"] else "disabled"
+                    print(f"\n{module['id']} ({module['version']}) - {state_label} preference")
+                    if not module["permissions"]:
+                        print("  No declared permissions")
+                    for permission in module["permissions"]:
+                        print(f"  [{permission['risk'].upper()}] {permission['permission']}: {permission['reason']}")
+                print("\nReview only: no permissions granted and no module code executed.")
+            return 0
         if args.command in {"enable", "disable"}:
             set_activation(catalog, state, target, args.command == "enable")
             save_state(args.state_file, state)
