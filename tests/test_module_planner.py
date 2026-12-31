@@ -85,6 +85,37 @@ class ModulePlannerTests(unittest.TestCase):
         state["modules"]["org.ralpha.theme"] = False
         self.assertFalse(MODULE.module_enabled(state, "org.ralpha.theme"))
 
+    def test_enabling_module_enables_its_dependencies(self):
+        catalog = {
+            "org.ralpha.base": manifest("org.ralpha.base"),
+            "org.ralpha.ui": manifest("org.ralpha.ui", ["org.ralpha.base"]),
+        }
+        state = {"schema_version": 1, "modules": {"org.ralpha.base": False}}
+        MODULE.set_activation(catalog, state, "org.ralpha.ui", True)
+        self.assertTrue(MODULE.module_enabled(state, "org.ralpha.base"))
+        self.assertTrue(MODULE.module_enabled(state, "org.ralpha.ui"))
+
+    def test_cannot_disable_dependency_of_enabled_module(self):
+        catalog = {
+            "org.ralpha.base": manifest("org.ralpha.base"),
+            "org.ralpha.ui": manifest("org.ralpha.ui", ["org.ralpha.base"]),
+        }
+        state = {"schema_version": 1, "modules": {}}
+        with self.assertRaisesRegex(ValueError, "depends on it"):
+            MODULE.set_activation(catalog, state, "org.ralpha.base", False)
+        self.assertTrue(MODULE.module_enabled(state, "org.ralpha.base"))
+
+    def test_can_disable_dependency_after_dependents(self):
+        catalog = {
+            "org.ralpha.base": manifest("org.ralpha.base"),
+            "org.ralpha.ui": manifest("org.ralpha.ui", ["org.ralpha.base"]),
+        }
+        state = {"schema_version": 1, "modules": {}}
+        MODULE.set_activation(catalog, state, "org.ralpha.ui", False)
+        MODULE.set_activation(catalog, state, "org.ralpha.base", False)
+        self.assertFalse(MODULE.module_enabled(state, "org.ralpha.ui"))
+        self.assertFalse(MODULE.module_enabled(state, "org.ralpha.base"))
+
     def test_state_round_trip_is_private(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config" / "modules.json"
