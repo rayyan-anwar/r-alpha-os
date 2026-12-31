@@ -14,7 +14,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 ## Milestone 1: Desktop bootable prototype
 - [x] Select Kubuntu 26.04 LTS / KDE Plasma / Wayland baseline
 - [x] Add experimental live image build script and workflow
-- [x] Verify hosted image build succeeds on GitHub Actions (run 52554609143; a later rebuild for commit cf1228a7 is still running)
+- [x] Verify hosted image build succeeds on GitHub Actions (run 52791304013; ISO and SBOM verification passed)
 - [x] Inspect generated ISO filesystem, SHA-256 and El Torito boot catalog (VM boot remains a separate pending gate)
 - [ ] Boot ISO in a clean VM (UEFI and legacy where supported)
 - [ ] Verify display, keyboard, pointer, storage, networking, audio and suspend
@@ -35,7 +35,8 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [ ] Recovery environment and rollback
 - [ ] Update strategy, signing and verification
 - [ ] App catalog and package integration
-- [ ] Module dependency resolution and safe uninstall
+- [x] Local module dependency planning and dependency-safe activation preferences (no install/uninstall runtime yet)
+- [ ] Signed module catalog, transactional installation and safe uninstall
 - [x] Draft hardware qualification matrix and test plan
 - [ ] Run hardware compatibility and performance tests
 
@@ -43,7 +44,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [x] Initial desktop threat model and permission-boundary design documented
 - [ ] Implement and test the full permission model
 - [ ] Signed updates and trusted keys
-- [ ] Generate and publish CycloneDX SBOM from the built image's installed package inventory (implementation committed; build verification pending)
+- [x] Generate and publish CycloneDX SBOM from the built image's installed package inventory (run 52791304013; checksum and JSON validation passed)
 - [ ] Vulnerability/dependency scanning and policy-based release blocking
 - [ ] Security response process and disclosure channel
 - [ ] Backup/restore and recovery tests
@@ -78,10 +79,10 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 
 ## Current build caveats
 
-- A hosted amd64 ISO build and its checksum/El Torito integrity checks passed (run 52554609143). A later rebuild for commit cf1228a7 is in progress; neither result establishes successful VM boot.
+- Hosted amd64 ISO build run 52791304013 completed. ISO SHA-256 and El Torito checks passed; SBOM checksum and JSON checks passed. [Latest artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182). This still does not establish successful VM boot.
 - The generated ISO still requires UEFI live-session, installation, recovery and hardware qualification before release.
 - No physical-device compatibility, Secure Boot signing, OTA update system, installer or mobile image is claimed.
-- The module manifest is metadata only; it does not install or execute modules.
+- The module manifest is metadata only; the CLI validates/plans and stores safe local activation preferences, but does not install or execute modules.
 
 
 ## Implemented desktop foundations (not release qualification)
@@ -92,5 +93,5 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [x] Add profile validation and installation CLI
 - [x] Add initial KDE Plasma panel layout package and user-run setup command
 - [x] Run project validation workflow successfully after profile-tool changes
-- [x] Confirm desktop ISO build succeeds and publish its artifact (run 52554609143; temporary artifact)
+- [x] Confirm desktop ISO build succeeds and publish its artifact (run 52791304013; temporary artifact)
 - [ ] Apply and verify Plasma layout in the generated image
