@@ -21,6 +21,7 @@ jobs:
           state_file="$RUNNER_TEMP/ralpha-modules.json"
           python scripts/ralpha-module --catalog sdk/examples list
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" status org.ralpha.example-theme
+          python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" review org.ralpha.example-theme --json | python -m json.tool >/dev/null
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" disable org.ralpha.example-theme
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" status org.ralpha.example-theme
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" enable org.ralpha.example-theme
