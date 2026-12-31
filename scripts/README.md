@@ -12,4 +12,4 @@ python scripts/ralpha-module --catalog sdk/examples disable org.ralpha.example-t
 python scripts/ralpha-module --catalog sdk/examples enable org.ralpha.example-theme
 ```
 
-Activation preferences are stored per user in ~/.config/ralpha-os/modules.json (or under XDG_CONFIG_HOME). Use --state-file to select another file. These commands only record preferences; they do not install, execute, start or stop modules.
+Activation preferences are stored per user in ~/.config/ralpha-os/modules.json (or under XDG_CONFIG_HOME). Use --state-file to select another file. Enabling a module also enables its dependency chain. Disabling a dependency is refused while another enabled module requires it. These commands only record preferences; they do not install, execute, start or stop modules.
