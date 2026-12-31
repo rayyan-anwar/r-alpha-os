@@ -29,9 +29,22 @@ def load_profiles(directory):
     return data
 
 
+def confirm_install(packages, assume_yes=False, input_fn=input):
+    if assume_yes:
+        return True
+    print("Packages to install: " + " ".join(packages))
+    try:
+        answer = input_fn("Continue with APT installation? [y/N] ")
+    except EOFError:
+        print("No interactive input available; rerun with --yes to confirm explicitly.", file=sys.stderr)
+        return False
+    return answer.strip().lower() in {"y", "yes"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile-dir", type=Path, default=PROFILE_DIR, help=argparse.SUPPRESS)
+    parser.add_argument("--yes", action="store_true", help="confirm package installation without an interactive prompt")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--list", action="store_true", help="list available profiles")
     group.add_argument("--show", metavar="PROFILE", help="show packages in a profile")
@@ -62,6 +75,9 @@ def main():
         return 2
     if not packages:
         print(f"Profile '{name}' has no packages to install.")
+        return 0
+    if not confirm_install(packages, args.yes):
+        print("Profile installation cancelled.")
         return 0
     print(f"Installing profile '{name}': {' '.join(packages)}")
     subprocess.run(["apt-get", "update"], check=True)
