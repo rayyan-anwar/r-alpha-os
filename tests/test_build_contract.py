@@ -16,6 +16,11 @@ class DesktopBuildContractTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
 
+    def test_example_module_manifest_is_staged_into_image(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('install -D -m 0644 "$ROOT/sdk/examples/example-theme/module.json"', source)
+        self.assertIn('/usr/share/ralpha-os/modules/example-theme/module.json', source)
+
     def test_sbom_is_generated_from_built_image_inventory(self):
         source = SCRIPT.read_text(encoding="utf-8")
         self.assertIn('STATUS_DB="$WORKDIR/chroot/var/lib/dpkg/status"', source)
