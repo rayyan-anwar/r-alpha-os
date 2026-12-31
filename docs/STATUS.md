@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 0% | Not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 51 automated Python tests passed, including dependency-safe activation, real CLI integration and profile-install confirmation checks. [Validation run 53007314301](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53007314301) passed all 51 tests and the remaining CI checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 52 automated Python tests passed, including dependency-safe activation, real CLI integration, profile-install confirmation and image-staging contract checks. [Validation run 53007439533](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53007439533) passed all 52 tests and the remaining CI checks. Hosted ISO and SBOM integrity checks passed. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
@@ -64,7 +64,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 
 ## Immediate release gates
 
-1. Download the latest artifact before its 2027-01-06 expiry and boot the ISO in a clean UEFI VM.
+1. Download the latest artifact before its 2027-01-06 expiry and follow [the UEFI VM boot procedure](VM-BOOT-TEST.md).
 2. Record live-session, graphics, keyboard, pointer, storage, network, audio, shutdown and reboot results.
 3. Fix any boot blockers and review non-fatal ISO volume-label/Joliet warnings.
 4. Implement and test the desktop shell in vertical slices.
