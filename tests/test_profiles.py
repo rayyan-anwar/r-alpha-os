@@ -17,6 +17,18 @@ class ProfileTests(unittest.TestCase):
         profiles = PROFILE.load_profiles(ROOT / "desktop/profiles")
         self.assertTrue({"everyday", "developer", "gaming", "education", "privacy", "ai"} <= set(profiles))
 
+    def test_install_confirmation_defaults_to_no(self):
+        self.assertFalse(PROFILE.confirm_install(["firefox"], input_fn=lambda prompt: "n"))
+
+    def test_install_confirmation_accepts_yes(self):
+        self.assertTrue(PROFILE.confirm_install(["firefox"], input_fn=lambda prompt: "yes"))
+
+    def test_noninteractive_install_requires_explicit_yes(self):
+        def no_input(_prompt):
+            raise EOFError
+        self.assertFalse(PROFILE.confirm_install(["firefox"], input_fn=no_input))
+        self.assertTrue(PROFILE.confirm_install(["firefox"], assume_yes=True))
+
     def test_rejects_shell_metacharacters_in_package_name(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "profiles.json"
