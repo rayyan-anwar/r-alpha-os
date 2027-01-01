@@ -26,6 +26,8 @@ export ARCH=amd64 PROJECT=kubuntu SUBPROJECT=live SUITE=resolute
 install -D -m 0644 "$ROOT/desktop/branding/os-release" "$WORKDIR/config/includes.chroot/etc/ralpha-os-release"
 install -D -m 0644 "$ROOT/desktop/profiles/profiles.json" "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/profiles/profiles.json"
 install -D -m 0755 "$ROOT/scripts/ralpha-profile" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-profile"
+install -D -m 0755 "$ROOT/scripts/ralpha-profile-manager" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-profile-manager"
+install -D -m 0644 "$ROOT/desktop/applications/ralpha-profile-manager.desktop" "$WORKDIR/config/includes.chroot/usr/share/applications/ralpha-profile-manager.desktop"
 install -D -m 0755 "$ROOT/scripts/ralpha-desktop-setup" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-desktop-setup"
 install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-doctor"
 install -D -m 0755 "$ROOT/core/security/ralpha-security-check.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-security-check"
