@@ -23,6 +23,10 @@ sudo ralpha-profile --install developer
 
 Apply the panel layout in a Plasma session with `ralpha-desktop-setup`. It provides a launcher, task manager, system tray, clock and show-desktop control using standard Plasma widgets. It is an initial layout, not a complete custom shell or full visual theme. Profiles use the configured Ubuntu/Kubuntu APT repositories. Installation displays the package list and requires confirmation; use `sudo ralpha-profile --install developer --yes` only when explicit non-interactive confirmation is intended. The AI profile provides Python tooling only; it does not bundle models or activate an AI agent. Profile installation requires administrator privileges and uses APT without shell execution.
 
+## Graphical software profile manager
+
+Open **R-Alpha Profile Manager** from the application launcher. It previews the selected profile's APT package list, asks for confirmation, then delegates installation to the existing profile CLI through the system administrator authentication helper (pkexec). Cancelling confirmation does not run the installer. The CLI validates package names and uses configured APT repositories. If pkexec is unavailable, use the documented terminal command instead. This installs packages only; it does not activate an AI assistant or install models.
+
 ## Build
 
 On a compatible Ubuntu 26.04 host with root access:
