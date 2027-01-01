@@ -25,6 +25,10 @@ jobs:
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" disable org.ralpha.example-theme
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" status org.ralpha.example-theme
           python scripts/ralpha-module --catalog sdk/examples --state-file "$state_file" enable org.ralpha.example-theme
+      - name: Check graphical module manager syntax and tests
+        run: |
+          bash -n scripts/ralpha-module-manager
+          python -m py_compile tests/test_module_manager_gui.py
       - name: Check module payload verifier syntax
         run: python -m py_compile scripts/verify-module-payload.py tests/test_payload_verifier.py
       - name: Smoke-test module payload verifier
