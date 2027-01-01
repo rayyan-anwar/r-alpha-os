@@ -52,7 +52,11 @@ if [[ ! -s "$STATUS_DB" ]]; then
 fi
 python3 "$ROOT/scripts/generate-sbom.py" "$STATUS_DB" "$SBOM"
 sha256sum "$SBOM" > "$SBOM.sha256"
+BUILD_INFO="$DISTDIR/r-alpha-os-desktop-0.1.0-prealpha-amd64.build-info.json"
+python3 "$ROOT/scripts/generate-build-info.py" --iso "$OUTPUT" --sbom "$SBOM" --output "$BUILD_INFO" --source-commit "${GITHUB_SHA:-unknown}" --suite "$SUITE" --architecture "$ARCH"
 printf 'Built image: %s\n' "$OUTPUT"
 cat "$OUTPUT.sha256"
 printf 'SBOM: %s\n' "$SBOM"
 cat "$SBOM.sha256"
+printf 'Build provenance: %s\n' "$BUILD_INFO"
+cat "$BUILD_INFO"
