@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+KDialog="${K_DIALOG:-kdialog}"
+DOCTOR="${RALPHA_DOCTOR:-ralpha-doctor}"
+SECURITY="${RALPHA_SECURITY_CHECK:-ralpha-security-check}"
+PREFLIGHT="${RALPHA_INSTALL_PREFLIGHT:-ralpha-install-preflight}"
+
+if ! command -v "$KDialog" >/dev/null 2>&1; then
+  echo "R-Alpha System Center requires KDE kdialog." >&2
+  exit 2
+fi
+
+run_report() {
+  local label="$1"
+  local command="$2"
+  if ! command -v "$command" >/dev/null 2>&1; then
+    "$KDialog" --error "$label is not installed: $command"
+    return 0
+  fi
+  local report
+  if report="$("$command" 2>&1)"; then
+    "$KDialog" --msgbox "$report"
+  else
+    "$KDialog" --msgbox "$report"
+  fi
+}
+
+while :; do
+  action="$("$KDialog" --menu "R-Alpha System Center | Read-only system reports" \
+    doctor "System information and diagnostics" \
+    security "Local security configuration snapshot" \
+    preflight "Installation hardware preflight" \
+    close "Close")" || exit 0
+  case "$action" in
+    doctor) run_report "System diagnostics" "$DOCTOR" ;;
+    security) run_report "Security checker" "$SECURITY" ;;
+    preflight) run_report "Installation preflight" "$PREFLIGHT" ;;
+    close|"") exit 0 ;;
+    *) "$KDialog" --error "Unknown action." ;;
+  esac
+done
