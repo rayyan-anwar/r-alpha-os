@@ -9,7 +9,7 @@ on:
       - "scripts/generate-build-info.py"
       - "core/diagnostics/**"
       - "scripts/ralpha-profile"
-      - "scripts/ralpha-module"\n      - "scripts/ralpha-module-manager"\n      - "desktop/applications/**"
+      - "scripts/ralpha-module"\n      - "scripts/ralpha-module-manager"\n      - "scripts/ralpha-system-center"\n      - "desktop/applications/**"\n      - "desktop/packages/**"\n      - "desktop/applications/**"
       - "scripts/validate-module.py"
       - "scripts/ralpha-desktop-setup"
       - "desktop/branding/**"
