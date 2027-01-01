@@ -1,6 +1,6 @@
 # Project Status
 
-**Last reviewed:** 2026-12-31  
+**Last reviewed:** 2027-01-01  
 **Overall estimate:** 20% toward a qualified R-Alpha OS ecosystem. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
@@ -18,12 +18,12 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 3% | Read-only hardware/firmware preflight is implemented and bundled; disk partitioning, installation, recovery and rollback are not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 10% | 63 automated Python tests passed, including dependency-safe activation, real CLI integration, profile-install confirmation, image-staging contract checks and five installation-preflight tests. [Validation run 53164165558](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53164165558) passed all 63 Python tests and remaining CI checks, including Ed25519 signature verification and tamper detection. Hosted ISO and SBOM integrity checks passed on a prior build; a rebuild including the signature-verification CLI is pending. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 10% | 75 automated Python tests passed, including dependency-safe activation, real CLI integration, profile-install confirmation, image-staging contract checks, installation-preflight tests, payload-integrity checks and graphical module-manager interaction tests. [Validation run 53165429013](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165429013) passed all 75 tests and remaining CI checks. A new desktop image build including the graphical module preference manager is running at [build 53165425106](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106). VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
 
-- Module manifest validator and its tests.
+- Module manifest validator and its tests.\n- Initial KDE graphical module preference manager (`ralpha-module-manager`) is available from the application launcher. It lists validated catalog entries, shows declared-permission reviews, and changes dependency-safe local activation preferences using the existing CLI. It does not install, remove, sandbox, or execute module code; the desktop image build is in progress.
 - Six profile definitions and the APT-backed profile command.
 - Initial KDE Plasma global-theme layout package and setup command.
 - R-Alpha distribution identity metadata is staged into the image as `/etc/ralpha-os-release`, retaining the upstream `/etc/os-release` compatibility identity.
@@ -61,7 +61,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - CycloneDX SBOM contains 2,283 installed-package entries. SBOM SHA-256: `67b70f854a4d73bb5b022ed97f6a5b15c151d140a7c9431b6c6e3af6377da747`.
 - Artifact ZIP digest: `sha256:16bbc038481b6cf5da3ef2713f6cf225553f9c82fe2026291aa3040f78807ee1`; size 5,081,839,693 bytes; expires 2027-01-06 16:49 UTC.
 - [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182).
-- The current image rebuild with build provenance metadata is [run 53163439300](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53163439300), from commit `22e478ff2fe78e2e0faa0757dddeee0f104c53a2`. It must complete ISO, SBOM and artifact checks before its artifact is treated as current.
+- The current desktop image rebuild, including build provenance and the graphical module preference manager, is [run 53165425106](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106), from commit `7c587f6e26c83146b39776bfcee5ee24619db928`. It must complete ISO, SBOM and artifact checks before its artifact is treated as current.
 
 ## Immediate release gates
 
