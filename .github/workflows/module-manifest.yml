@@ -51,6 +51,10 @@ jobs:
         run: python -m py_compile scripts/generate-build-info.py tests/test_build_info.py
       - name: Check SBOM generator syntax
         run: python -m py_compile scripts/generate-sbom.py tests/test_sbom.py
+      - name: Check graphical profile manager syntax and tests
+        run: |
+          bash -n scripts/ralpha-profile-manager
+          python -m py_compile tests/test_profile_manager_gui.py
       - name: Check profile tests syntax
         run: python -m py_compile tests/test_profiles.py
       - name: Check system diagnostics syntax
