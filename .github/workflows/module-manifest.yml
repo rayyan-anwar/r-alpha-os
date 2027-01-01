@@ -29,6 +29,8 @@ jobs:
         run: python -m py_compile core/installer/ralpha-install-preflight.py tests/test_install_preflight.py
       - name: Smoke-test read-only installer preflight JSON
         run: python core/installer/ralpha-install-preflight.py --json | python -m json.tool >/dev/null
+      - name: Check build provenance generator syntax
+        run: python -m py_compile scripts/generate-build-info.py tests/test_build_info.py
       - name: Check SBOM generator syntax
         run: python -m py_compile scripts/generate-sbom.py tests/test_sbom.py
       - name: Check profile tests syntax
