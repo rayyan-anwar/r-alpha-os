@@ -45,3 +45,29 @@ ralpha-module --catalog ./my-module-catalog review org.ralpha.example-theme --js
 ```
 
 The review displays declared permissions, a conservative low/medium/high risk label, dependency order and local activation preferences. It is read-only. Risk labels are a review aid, not a security verdict: the tool cannot detect undeclared behavior, verify signatures, inspect package contents, or enforce sandboxing. No permissions are granted and no code is executed.
+
+
+## Payload file integrity verification (pre-alpha)
+
+A signed module manifest alone does not prove that the extracted payload matches the reviewed source. A publisher can provide a separate `payload-files.json` containing a SHA-256 digest for every regular file:
+
+```json
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "bin/example",
+      "sha256": "<64-character lowercase SHA-256 digest>"
+    }
+  ]
+}
+```
+
+Verify an already extracted payload without modifying it:
+
+```bash
+python scripts/verify-module-payload.py --root ./extracted-module --manifest ./payload-files.json
+python scripts/verify-module-payload.py --root ./extracted-module --manifest ./payload-files.json --json
+```
+
+The verifier rejects absolute and traversal paths, duplicate entries, symlinks, missing/non-regular files and digest mismatches. This is an integrity check, not publisher authentication: the payload manifest itself must be authenticated by signed publisher metadata. It does not extract archives, install files, enforce runtime sandboxing or provide rollback.
