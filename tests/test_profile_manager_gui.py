@@ -61,7 +61,7 @@ class ProfileManagerGuiTests(unittest.TestCase):
         )
 
     def test_confirmed_profile_uses_privilege_helper_and_explicit_yes(self):
-        result = self.run_manager()
+        result = self.run_manager(RALPHA_PRIVILEGE_COMMAND="/bin/false")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             self.log.read_text(encoding="utf-8").splitlines(),
