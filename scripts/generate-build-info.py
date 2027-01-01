@@ -51,7 +51,7 @@ def main():
     try:
         record = build_record(args.iso, args.sbom, args.source_commit, args.suite, args.architecture)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(record, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
