@@ -24,7 +24,8 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 ## Verified in the repository
 
 - Module manifest validator and its tests.\n- Initial KDE graphical module preference manager (`ralpha-module-manager`) is available from the application launcher.
-- KDE graphical software profile manager (`ralpha-profile-manager`) previews package lists, requires explicit confirmation, and delegates APT installation through `pkexec`; three regression tests cover confirmed install, cancellation and invalid profile selection. The current desktop image build is integrating its launcher and script. It lists validated catalog entries, shows declared-permission reviews, and changes dependency-safe local activation preferences using the existing CLI. It does not install, remove, sandbox, or execute module code; the desktop image build is in progress.
+- KDE graphical software profile manager (`ralpha-profile-manager`) previews package lists, requires explicit confirmation, and delegates APT installation through `pkexec`; three regression tests cover confirmed install, cancellation and invalid profile selection. The current desktop image build is integrating its launcher and script.
+- Graphical module preference manager (`ralpha-module-manager`) lists validated catalog entries, shows declared-permission reviews, and changes dependency-safe local activation preferences using the existing CLI. It does not install, remove, sandbox or execute module code.
 - Six profile definitions and the APT-backed profile command.
 - Initial KDE Plasma global-theme layout package and setup command.
 - R-Alpha distribution identity metadata is staged into the image as `/etc/ralpha-os-release`, retaining the upstream `/etc/os-release` compatibility identity.
