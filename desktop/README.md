@@ -76,3 +76,4 @@ ralpha-module --catalog /path/to/catalog review org.ralpha.example-theme
 ```
 
 This validates manifests, displays dependency order and reviews declared permissions. It does not download, install, remove or execute modules. Signature verification, a trusted catalog, permissions UI, transactional install and rollback are still required before enabling installation.
+\n## R-Alpha System Center\n\nOpen **R-Alpha System Center** from the application launcher to view the existing read-only system diagnostics, local security configuration snapshot, and installation hardware preflight. The tool invokes the existing CLI reports and does not change system configuration, partition disks, or install software. KDE `kdialog` is included in the desktop image package list.\n
