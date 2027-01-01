@@ -35,7 +35,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 - [ ] Recovery environment and rollback
 - [ ] Update strategy, signing and verification
 - [ ] App catalog and package integration
-- [x] Local module dependency planning and dependency-safe activation preferences (no install/uninstall runtime yet)
+- [x] Local module dependency planning and dependency-safe activation preferences (no install/uninstall runtime yet)\n- [x] Initial KDE graphical module preference and permission-review manager (no install/uninstall runtime yet)
 - [ ] Signed module catalog, transactional installation and safe uninstall
 - [x] Draft hardware qualification matrix and test plan
 - [ ] Run hardware compatibility and performance tests
