@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Kubuntu-based R-Alpha image
         run: sudo bash scripts/build-desktop-iso.sh
       - name: Install ISO verification tools
