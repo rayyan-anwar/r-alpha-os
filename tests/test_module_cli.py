@@ -72,7 +72,11 @@ class ModuleCliTests(unittest.TestCase):
         self.assertIn("signature verification failed", rejected.stderr)
 
     def test_signature_verifier_rejects_missing_key_files(self):
-        result = self.run_cli("verify", str(self.root / "missing.json"), "--signature", str(self.root / "missing.sig"), "--public-key", str(self.root / "missing.pem"))
+        manifest_path = self.root / "manifest.json"
+        signature = self.root / "manifest.sig"
+        manifest_path.write_text('{"id":"org.ralpha.example"}', encoding="utf-8")
+        signature.write_bytes(b"signature")
+        result = self.run_cli("verify", str(manifest_path), "--signature", str(signature), "--public-key", str(self.root / "missing.pem"))
         self.assertEqual(result.returncode, 2)
         self.assertIn("public key file does not exist", result.stderr)
 
