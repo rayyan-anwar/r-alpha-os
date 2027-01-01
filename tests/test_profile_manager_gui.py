@@ -52,7 +52,6 @@ class ProfileManagerGuiTests(unittest.TestCase):
         env.update({
             "PATH": f"{self.bin}:{env['PATH']}",
             "RALPHA_PROFILE_CLI": str(self.profile_cli),
-            "RALPHA_PRIVILEGE_COMMAND": str(self.pkexec),
             "RALPHA_TEST_PRIVILEGE_LOG": str(self.log),
         })
         env.update(extra)
@@ -66,7 +65,7 @@ class ProfileManagerGuiTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             self.log.read_text(encoding="utf-8").splitlines(),
-            [str(self.profile_cli), "--install", "developer", "--yes"],
+            ["/usr/bin/ralpha-profile", "--install", "developer", "--yes"],
         )
 
     def test_cancelled_confirmation_never_invokes_installer(self):
