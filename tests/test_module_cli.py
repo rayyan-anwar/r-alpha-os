@@ -53,6 +53,28 @@ class ModuleCliTests(unittest.TestCase):
             text=True, capture_output=True, check=False,
         )
 
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for signature integration tests")
+    def test_ed25519_manifest_signature_verifies_and_detects_tampering(self):
+        manifest_path = self.root / "signed-module.json"
+        private_key = self.root / "module-private.pem"
+        public_key = self.root / "module-public.pem"
+        signature = self.root / "module.sig"
+        manifest_path.write_text('{"id":"org.ralpha.signed"}', encoding="utf-8")
+        subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(private_key)], check=True, capture_output=True)
+        subprocess.run(["openssl", "pkey", "-in", str(private_key), "-pubout", "-out", str(public_key)], check=True, capture_output=True)
+        subprocess.run(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(private_key), "-in", str(manifest_path), "-out", str(signature)], check=True, capture_output=True)
+        result = self.run_cli("verify", str(manifest_path), "--signature", str(signature), "--public-key", str(public_key))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        manifest_path.write_text('{"id":"org.ralpha.tampered"}', encoding="utf-8")
+        rejected = self.run_cli("verify", str(manifest_path), "--signature", str(signature), "--public-key", str(public_key))
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn("signature verification failed", rejected.stderr)
+
+    def test_signature_verifier_rejects_missing_key_files(self):
+        result = self.run_cli("verify", str(self.root / "missing.json"), "--signature", str(self.root / "missing.sig"), "--public-key", str(self.root / "missing.pem"))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("public key file does not exist", result.stderr)
+
     def test_review_cli_reports_dependency_permissions_as_json(self):
         result = self.run_cli("review", "org.ralpha.ui", "--json")
         self.assertEqual(result.returncode, 0, result.stderr)
