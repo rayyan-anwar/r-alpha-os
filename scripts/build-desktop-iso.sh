@@ -30,6 +30,8 @@ install -D -m 0755 "$ROOT/scripts/ralpha-desktop-setup" "$WORKDIR/config/include
 install -D -m 0755 "$ROOT/core/diagnostics/ralpha-doctor.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-doctor"
 install -D -m 0755 "$ROOT/core/security/ralpha-security-check.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-security-check"
 install -D -m 0755 "$ROOT/scripts/ralpha-module" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-module"
+install -D -m 0755 "$ROOT/scripts/ralpha-module-manager" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-module-manager"
+install -D -m 0644 "$ROOT/desktop/applications/ralpha-module-manager.desktop" "$WORKDIR/config/includes.chroot/usr/share/applications/ralpha-module-manager.desktop"
 install -D -m 0755 "$ROOT/core/installer/ralpha-install-preflight.py" "$WORKDIR/config/includes.chroot/usr/bin/ralpha-install-preflight"
 install -D -m 0644 "$ROOT/scripts/validate-module.py" "$WORKDIR/config/includes.chroot/usr/bin/validate-module.py"
 install -D -m 0644 "$ROOT/sdk/examples/example-theme/module.json" "$WORKDIR/config/includes.chroot/usr/share/ralpha-os/modules/example-theme/module.json"
