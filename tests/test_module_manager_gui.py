@@ -35,8 +35,16 @@ else:
 import os, sys
 args = sys.argv[1:]
 if args[0] == "--menu":
- index = int(os.environ.get("MENU_INDEX", "0"))
- print(os.environ.get("MENU_SELECTIONS", "org.ralpha.example,review").split(",")[index])
+ counter = os.environ["MENU_COUNTER"]
+ try:
+  index = int(open(counter).read())
+ except FileNotFoundError:
+  index = 0
+ selections = os.environ.get("MENU_SELECTIONS", "org.ralpha.example,review").split(",")
+ if index >= len(selections):
+  sys.exit(1)
+ print(selections[index])
+ open(counter, "w").write(str(index + 1))
 elif args[0] == "--yesno":
  sys.exit(0)
 elif args[0] in ("--msgbox", "--error"):
@@ -56,7 +64,7 @@ elif args[0] in ("--msgbox", "--error"):
             "RALPHA_MODULE_CLI": "ralpha-module",
             "K_DIALOG": "kdialog",
             "MENU_SELECTIONS": selections,
-            "MENU_INDEX": index,
+            "MENU_COUNTER": str(self.root / "menu-counter"),
             "COMMAND_LOG": str(self.log),
         })
         return subprocess.run(["bash", str(SCRIPT)], env=env, capture_output=True, text=True, timeout=3)
