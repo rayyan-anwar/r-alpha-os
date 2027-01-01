@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/build-desktop-iso.sh"
       - "scripts/generate-sbom.py"
+      - "scripts/generate-build-info.py"
       - "core/diagnostics/**"
       - "scripts/ralpha-profile"
       - "scripts/ralpha-module"
@@ -44,5 +45,6 @@ jobs:
             dist/*.iso
             dist/*.sha256
             dist/*.sbom.json
+            dist/*.build-info.json
           if-no-files-found: error
           retention-days: 7
