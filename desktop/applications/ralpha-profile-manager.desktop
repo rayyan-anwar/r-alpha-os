@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=R-Alpha Profile Manager
+Comment=Install optional R-Alpha software profiles
+Exec=ralpha-profile-manager
+Icon=preferences-desktop-apps
+Terminal=false
+Categories=System;Settings;
