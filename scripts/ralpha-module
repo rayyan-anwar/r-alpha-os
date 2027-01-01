@@ -172,6 +172,26 @@ def build_permission_review(catalog, target, state):
         ],
     }
 
+def verify_manifest_signature(manifest_path, signature_path, public_key_path, openssl="openssl"):
+    for path, label in ((manifest_path, "manifest"), (signature_path, "signature"), (public_key_path, "public key")):
+        if not path.is_file():
+            raise ValueError(f"{label} file does not exist or is not a regular file: {path}")
+        if path.stat().st_size == 0:
+            raise ValueError(f"{label} file is empty: {path}")
+    command = [
+        openssl, "pkeyutl", "-verify", "-pubin", "-inkey", str(public_key_path),
+        "-sigfile", str(signature_path), "-rawin", "-in", str(manifest_path),
+    ]
+    try:
+        result = subprocess.run(command, text=True, capture_output=True, check=False, timeout=10)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError(f"signature verification could not run: {exc}") from exc
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "signature rejected").strip()
+        raise ValueError(f"manifest signature verification failed: {detail}")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, required=True, help="directory containing one folder per module")
@@ -186,6 +206,10 @@ def main():
     enable.add_argument("module_id")
     disable = sub.add_parser("disable", help="disable a module in local preferences only")
     disable.add_argument("module_id")
+    verify = sub.add_parser("verify", help="verify an Ed25519 manifest signature using a trusted public key")
+    verify.add_argument("manifest", type=Path)
+    verify.add_argument("--signature", type=Path, required=True)
+    verify.add_argument("--public-key", type=Path, required=True)
     review = sub.add_parser("review", help="review declared permissions without installing")
     review.add_argument("module_id")
     review.add_argument("--json", action="store_true", help="emit machine-readable review")
@@ -216,6 +240,10 @@ def main():
         return 2
     try:
         state = load_state(args.state_file)
+        if args.command == "verify":
+            verify_manifest_signature(args.manifest, args.signature, args.public_key)
+            print(f"Verified Ed25519 signature: {args.manifest}")
+            return 0
         if args.command == "review":
             report = build_permission_review(catalog, target, state)
             if args.json:
