@@ -1,7 +1,7 @@
 # Project Status
 
 **Last reviewed:** 2027-01-01  
-**Overall estimate:** 21% toward a qualified R-Alpha OS ecosystem. This remains an engineering estimate, not a measured code-coverage figure. This is an engineering estimate, not a measured code-coverage figure.
+**Overall estimate:** 20% toward a qualified R-Alpha OS ecosystem. This remains an engineering estimate, not a measured code-coverage figure. This remains an engineering estimate, not a measured code-coverage figure. This is an engineering estimate, not a measured code-coverage figure.
 
 ## Scope
 
@@ -18,7 +18,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 | Security and maintenance | 5% | Security principles and permission boundaries documented; hardening, signed updates and threat tests remain |
 | Installer, recovery and rollback | 3% | Read-only hardware/firmware preflight is implemented and bundled; disk partitioning, installation, recovery and rollback are not implemented |
 | AI services | 0% | Architecture only; no assistant/runtime implemented |
-| QA and release qualification | 12% | 75 automated Python tests passed. [Latest validation](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165528938) succeeded. [Desktop build 53165425106](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106) generated the ISO and passed checksum, boot-catalog and SBOM checks. VM boot, hardware, install, upgrade and recovery tests remain |
+| QA and release qualification | 12% | 78 automated Python tests passed. [Validation run 53173379981](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53173379981) succeeded, including the graphical module manager and System Center tests. Desktop rebuild [53173379961](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53173379961) is running with both graphical utilities staged. VM boot, hardware, install, upgrade and recovery tests remain |
 | Mobile edition | 0% | Deferred until desktop reaches stability |
 
 ## Verified in the repository
@@ -61,7 +61,7 @@ The first product milestone is a desktop-first Linux distribution. Mobile AOSP i
 - CycloneDX SBOM contains 2,283 installed-package entries. SBOM SHA-256: `67b70f854a4d73bb5b022ed97f6a5b15c151d140a7c9431b6c6e3af6377da747`.
 - Artifact ZIP digest: `sha256:16bbc038481b6cf5da3ef2713f6cf225553f9c82fe2026291aa3040f78807ee1`; size 5,081,839,693 bytes; expires 2027-01-06 16:49 UTC.
 - [Download artifact](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/52791304013/artifacts/18258738182).
-- The latest desktop image build, including build provenance and the graphical module preference manager, is [run 53165425106](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106), from commit `7c587f6e26c83146b39776bfcee5ee24619db928`. It completed ISO, SBOM and artifact checks successfully. [Artifact 18413626157](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106/artifacts/18413626157) is available until 2027-01-08.
+- The previous desktop image build, including build provenance and the graphical module preference manager, is [run 53165425106](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106), from commit `7c587f6e26c83146b39776bfcee5ee24619db928`. It completed ISO, SBOM and artifact checks successfully. [Artifact 18413626157](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53165425106/artifacts/18413626157) is available until 2027-01-08. The next image build [53173379961](https://github.com/rayyan-anwar/r-alpha-os/actions/runs/53173379961) includes the new System Center and its explicit KDE dialog dependency; it is still running.
 
 ## Immediate release gates
 
