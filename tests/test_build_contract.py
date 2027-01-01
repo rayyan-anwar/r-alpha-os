@@ -30,7 +30,9 @@ class DesktopBuildContractTests(unittest.TestCase):
     def test_kdialog_is_declared_as_an_image_package(self):
         package_list = ROOT / "desktop/packages/ralpha-desktop.list.chroot"
         self.assertTrue(package_list.is_file())
-        self.assertIn("kdialog", package_list.read_text(encoding="utf-8").splitlines())
+        packages = package_list.read_text(encoding="utf-8").splitlines()
+        self.assertIn("kdialog", packages)
+        self.assertIn("pkexec", packages)
 
 
     def test_graphical_profile_manager_is_staged_into_image(self):
