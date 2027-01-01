@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 KDialog="${K_DIALOG:-kdialog}"
 PROFILE_CLI="${RALPHA_PROFILE_CLI:-ralpha-profile}"
-PRIVILEGE_COMMAND="${RALPHA_PRIVILEGE_COMMAND:-pkexec}"
+PRIVILEGE_COMMAND="pkexec"
 
 for command in "$KDialog" "$PROFILE_CLI"; do
   command -v "$command" >/dev/null 2>&1 || {
@@ -57,7 +57,7 @@ command -v "$PRIVILEGE_COMMAND" >/dev/null 2>&1 || {
 
 log_file="$(mktemp "${TMPDIR:-/tmp}/ralpha-profile-install.XXXXXX")"
 trap 'rm -f "$log_file"' EXIT
-if "$PRIVILEGE_COMMAND" "$PROFILE_CLI" --install "$selected" --yes >"$log_file" 2>&1; then
+if "$PRIVILEGE_COMMAND" /usr/bin/ralpha-profile --install "$selected" --yes >"$log_file" 2>&1; then
   "$KDialog" --msgbox "Profile '$selected' was installed successfully."
 else
   "$KDialog" --textbox "$log_file" 760 420
