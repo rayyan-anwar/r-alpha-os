@@ -52,7 +52,7 @@ Dates are estimates and depend on contributors, hardware and testing capacity. *
 
 ## Milestone 5: Optional AI and profiles
 - [x] Initial Everyday, Developer, Gaming, Education, Privacy and AI package presets
-- [ ] Integrate profiles into a graphical settings/app-management experience
+- [x] Add a graphical profile manager for optional APT package profiles (profile UI; broader settings integration remains open)
 - [ ] Optional assistant with scoped permissions
 - [ ] Local/cloud model routing
 - [ ] Confirmation for sensitive actions
