@@ -65,7 +65,7 @@ See [VM Boot Test](../docs/VM-BOOT-TEST.md), [Hardware Test Plan](../docs/HARDWA
 
 This is an experimental pre-alpha image. It is not yet signed, reproducible from a pinned package snapshot, or qualified for physical installation. Boot it in a disposable VM first. Keep upstream package sources and license notices intact.
 
-## Local module catalog planner
+## Graphical module preference manager\n\nOpen **R-Alpha Module Manager** from the application launcher. It lists validated local modules, shows their declared-permission review, and changes the existing per-user activation preference through the same dependency-safe CLI. It requires KDE `kdialog`. This is a graphical preference/review tool only: it does not install, remove, download, start, sandbox or execute modules.\n\n## Local module catalog planner
 
 The image includes `ralpha-module` and the manifest validator. Review declared permissions and dependencies before changing local activation preferences:
 
