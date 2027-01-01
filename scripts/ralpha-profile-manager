@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+KDialog="${K_DIALOG:-kdialog}"
+PROFILE_CLI="${RALPHA_PROFILE_CLI:-ralpha-profile}"
+PRIVILEGE_COMMAND="${RALPHA_PRIVILEGE_COMMAND:-pkexec}"
+
+for command in "$KDialog" "$PROFILE_CLI"; do
+  command -v "$command" >/dev/null 2>&1 || {
+    printf 'Required command not found: %s\n' "$command" >&2
+    exit 2
+  }
+done
+
+profiles="$("$PROFILE_CLI" --list)" || {
+  "$KDialog" --error "Could not read the installed R-Alpha profiles."
+  exit 2
+}
+
+menu_args=()
+while IFS=: read -r name description; do
+  name="${name//[[:space:]]/}"
+  [[ "$name" =~ ^[a-z][a-z0-9-]*$ ]] || continue
+  description="${description# }"
+  menu_args+=("$name" "${description:-$name}")
+done <<< "$profiles"
+
+if [[ "${#menu_args[@]}" -eq 0 ]]; then
+  "$KDialog" --msgbox "No valid software profiles are available."
+  exit 0
+fi
+
+selected="$("$KDialog" --menu "Choose an optional R-Alpha software profile" "${menu_args[@]}")" || exit 0
+[[ -n "$selected" ]] || exit 0
+[[ "$selected" =~ ^[a-z][a-z0-9-]*$ ]] || {
+  "$KDialog" --error "The selected profile name is invalid."
+  exit 2
+}
+
+packages="$("$PROFILE_CLI" --show "$selected")" || {
+  "$KDialog" --error "Could not preview profile: $selected"
+  exit 2
+}
+if [[ -z "$packages" ]]; then
+  "$KDialog" --msgbox "Profile '$selected' does not contain any packages."
+  exit 0
+fi
+
+if ! "$KDialog" --yesno "Profile: $selected\n\nPackages to install:\n$packages\n\nInstallation uses configured Ubuntu/Kubuntu APT repositories and requires administrator authentication. Continue?"; then
+  exit 0
+fi
+
+command -v "$PRIVILEGE_COMMAND" >/dev/null 2>&1 || {
+  "$KDialog" --error "Administrator authentication helper not found: $PRIVILEGE_COMMAND"
+  exit 2
+}
+
+log_file="$(mktemp "${TMPDIR:-/tmp}/ralpha-profile-install.XXXXXX")"
+trap 'rm -f "$log_file"' EXIT
+if "$PRIVILEGE_COMMAND" "$PROFILE_CLI" --install "$selected" --yes >"$log_file" 2>&1; then
+  "$KDialog" --msgbox "Profile '$selected' was installed successfully."
+else
+  "$KDialog" --textbox "$log_file" 760 420
+  exit 1
+fi
