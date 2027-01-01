@@ -32,6 +32,14 @@ class DesktopBuildContractTests(unittest.TestCase):
         self.assertTrue(package_list.is_file())
         self.assertIn("kdialog", package_list.read_text(encoding="utf-8").splitlines())
 
+
+    def test_graphical_profile_manager_is_staged_into_image(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('install -D -m 0755 "$ROOT/scripts/ralpha-profile-manager"', source)
+        self.assertIn('install -D -m 0644 "$ROOT/desktop/applications/ralpha-profile-manager.desktop"', source)
+        manager = ROOT / "scripts/ralpha-profile-manager"
+        self.assertTrue(manager.is_file())
+
     def test_sbom_is_generated_from_built_image_inventory(self):
         source = SCRIPT.read_text(encoding="utf-8")
         self.assertIn('STATUS_DB="$WORKDIR/chroot/var/lib/dpkg/status"', source)
