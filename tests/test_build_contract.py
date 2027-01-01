@@ -21,6 +21,17 @@ class DesktopBuildContractTests(unittest.TestCase):
         self.assertIn('install -D -m 0644 "$ROOT/sdk/examples/example-theme/module.json"', source)
         self.assertIn('/usr/share/ralpha-os/modules/example-theme/module.json', source)
 
+    def test_graphical_system_tools_are_staged_into_image(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('install -D -m 0755 "$ROOT/scripts/ralpha-module-manager"', source)
+        self.assertIn('install -D -m 0755 "$ROOT/scripts/ralpha-system-center"', source)
+        self.assertIn('install -D -m 0644 "$ROOT/desktop/applications/ralpha-system-center.desktop"', source)
+
+    def test_kdialog_is_declared_as_an_image_package(self):
+        package_list = ROOT / "desktop/packages/ralpha-desktop.list.chroot"
+        self.assertTrue(package_list.is_file())
+        self.assertIn("kdialog", package_list.read_text(encoding="utf-8").splitlines())
+
     def test_sbom_is_generated_from_built_image_inventory(self):
         source = SCRIPT.read_text(encoding="utf-8")
         self.assertIn('STATUS_DB="$WORKDIR/chroot/var/lib/dpkg/status"', source)
