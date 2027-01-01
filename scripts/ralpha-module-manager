@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+CATALOG="${RALPHA_MODULE_CATALOG:-/usr/share/ralpha-os/modules}"
+MODULE_CLI="${RALPHA_MODULE_CLI:-ralpha-module}"
+KDialog="${K_DIALOG:-kdialog}"
+
+if ! command -v "$KDialog" >/dev/null 2>&1; then
+  printf 'R-Alpha Module Manager requires KDE kdialog.\n' >&2
+  exit 2
+fi
+if ! command -v "$MODULE_CLI" >/dev/null 2>&1; then
+  printf 'R-Alpha module CLI was not found: %s\n' "$MODULE_CLI" >&2
+  exit 2
+fi
+if [[ ! -d "$CATALOG" ]]; then
+  "$KDialog" --error "Module catalog is unavailable: $CATALOG"
+  exit 2
+fi
+
+cli() { "$MODULE_CLI" --catalog "$CATALOG" "$@"; }
+
+while :; do
+  catalog_output="$(cli list)" || {
+    "$KDialog" --error "The module catalog could not be validated."
+    exit 2
+  }
+  if [[ -z "$catalog_output" ]]; then
+    "$KDialog" --msgbox "No valid modules are available in this catalog."
+    exit 0
+  fi
+
+  menu_args=()
+  while read -r module_id version module_name; do
+    [[ -n "${module_id:-}" ]] || continue
+    menu_args+=("$module_id" "${module_name:-$module_id} ($version)")
+  done <<< "$catalog_output"
+
+  selected="$("$KDialog" --menu "Choose a module to manage" "${menu_args[@]}")" || exit 0
+  [[ -n "$selected" ]] || exit 0
+  status="$(cli status "$selected")" || {
+    "$KDialog" --error "Could not read module preference: $selected"
+    continue
+  }
+
+  action="$("$KDialog" --menu "$status" \
+    review "Review declared permissions" \
+    enable "Enable preference" \
+    disable "Disable preference" \
+    back "Back to module list")" || continue
+
+  case "$action" in
+    review)
+      report="$(cli review "$selected")" || {
+        "$KDialog" --error "Permission review failed for $selected"
+        continue
+      }
+      "$KDialog" --msgbox "$report"
+      ;;
+    enable|disable)
+      if "$KDialog" --yesno "$action the local activation preference for $selected?"; then
+        if output="$(cli "$action" "$selected" 2>&1)"; then
+          "$KDialog" --msgbox "$output"
+        else
+          "$KDialog" --error "$output"
+        fi
+      fi
+      ;;
+    back) ;;
+    *) "$KDialog" --error "Unknown action selected." ;;
+  esac
+done
